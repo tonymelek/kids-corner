@@ -1,0 +1,40 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro'
+import lessonsIndex from '@data/lessons/index.json'
+---
+
+<MainLayout
+  title="Lessons"
+  description="Interactive Sunday school lessons including the Coptic Orbana in 3D."
+  canonicalPath="/lessons"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Lessons</h1>
+      <p class="muted">Interactive Sunday school activities — the Orbana 3D lesson is first; more are on the way.</p>
+    </header>
+    <ul class="lesson-grid">
+      {
+        lessonsIndex.lessons.map((lesson) => (
+          <li>
+            <article class="card">
+              <p class="badge">{lesson.kind}</p>
+              <h2>{lesson.title}</h2>
+              <p class="muted">{lesson.subtitle}</p>
+              <p class="badge">{lesson.duration}</p>
+              {lesson.status === 'ready' ? (
+                <a class="btn btn-sun" href={`/lessons/${lesson.slug}`}>
+                  Open lesson
+                </a>
+              ) : (
+                <button type="button" class="btn btn-ghost" disabled>
+                  Coming soon
+                </button>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</MainLayout>

@@ -1,0 +1,92 @@
+---
+import Logo from './Logo.astro'
+import { primaryNav, navCurrent } from '../lib/nav'
+
+const path = Astro.url.pathname
+---
+
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="header-brand" href="/">
+      <Logo />
+      <div class="header-brand-text">
+        <div class="brand-word">Coptic World <span style="color: var(--nile-deep)">Kids</span></div>
+        <div class="brand-tag">Watch · Quiz · Play · Learn</div>
+      </div>
+    </a>
+
+    <nav class="header-nav" aria-label="Main">
+      {
+        primaryNav.map((item) => (
+          <a class="nav-link" href={item.href} aria-current={navCurrent(path, item.href)}>
+            <span class="nav-dot" style={`background: ${item.dotColor}`}></span>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-controls="header-drawer"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      <span class="menu-toggle-bar" aria-hidden="true"></span>
+      <span class="menu-toggle-bar" aria-hidden="true"></span>
+      <span class="menu-toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch colours">
+      🌙
+    </button>
+  </div>
+
+  <div id="header-drawer" class="header-drawer" hidden>
+    <nav class="header-drawer-nav" aria-label="Mobile menu">
+      {
+        primaryNav.map((item) => (
+          <a class="drawer-link" href={item.href} aria-current={navCurrent(path, item.href)}>
+            <span aria-hidden="true">{item.icon}</span>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle')
+  const drawer = document.getElementById('header-drawer')
+
+  function closeDrawer() {
+    drawer?.setAttribute('hidden', '')
+    toggle?.setAttribute('aria-expanded', 'false')
+    toggle?.setAttribute('aria-label', 'Open menu')
+    document.body.classList.remove('nav-drawer-open')
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (!drawer) return
+    const opening = drawer.hasAttribute('hidden')
+    if (opening) {
+      drawer.removeAttribute('hidden')
+      toggle.setAttribute('aria-expanded', 'true')
+      toggle.setAttribute('aria-label', 'Close menu')
+      document.body.classList.add('nav-drawer-open')
+    } else {
+      closeDrawer()
+    }
+  })
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => closeDrawer())
+  })
+
+  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+    if (e.matches) closeDrawer()
+  })
+</script>

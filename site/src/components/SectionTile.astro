@@ -1,0 +1,21 @@
+---
+import CopticCross from './CopticCross.astro'
+
+interface Props {
+  href: string
+  title: string
+  blurb: string
+  cta: string
+  variant: 'watch' | 'read' | 'quiz' | 'games'
+}
+
+const { href, title, blurb, cta, variant } = Astro.props
+const cls = `section-tile tile-${variant}`
+---
+
+<a class={cls} href={href}>
+  <h3>{title}</h3>
+  <p>{blurb}</p>
+  <span><strong>{cta}</strong></span>
+  <CopticCross class="tile-cross" width={72} height={72} />
+</a>

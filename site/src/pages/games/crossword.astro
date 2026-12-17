@@ -1,0 +1,34 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro'
+import '../../styles/games.css'
+---
+
+<MainLayout
+  title="Bible Names Crossword"
+  description="Interactive 7×7 crossword for kids."
+  canonicalPath="/games/crossword"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Bible Names Crossword</h1>
+      <p class="muted">Tap a clue, type letters, use arrows on keyboard.</p>
+    </header>
+
+    <form id="crossword-game" class="cw-wrap" onsubmit="return false">
+      <div>
+        <p data-active-clue class="card" style="margin-bottom: 12px"></p>
+        <div class="cw-grid" data-grid></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+          <button type="button" class="btn btn-palm btn-sm" data-toggle-dir>Across</button>
+          <button type="button" class="btn btn-blue btn-sm" data-check>Check</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-hint>Hint</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-reset>Start again</button>
+        </div>
+        <p data-cw-status aria-live="polite" style="margin-top:12px"></p>
+      </div>
+      <div class="cw-clues" data-clues></div>
+    </form>
+  </div>
+
+  <script src="../../scripts/crossword.ts"></script>
+</MainLayout>

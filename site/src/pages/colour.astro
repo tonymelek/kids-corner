@@ -1,0 +1,32 @@
+---
+import MainLayout from '../layouts/MainLayout.astro'
+import CopticCross from '../components/CopticCross.astro'
+import seo from '@data/seo/colour.json'
+---
+
+<MainLayout
+  title="Colour"
+  description="Picture stories and colouring pages for Coptic World Kids."
+  canonicalPath="/colour"
+  jsonLd={seo}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Colour</h1>
+      <p class="muted">Picture stories and colouring pages are on their way.</p>
+    </header>
+    <div class="feature-grid">
+      <article class="card">
+        <CopticCross width={56} height={56} />
+        <h3>Colour the Coptic Cross</h3>
+        <p class="muted">Trefoil crosses to colour at home or in class.</p>
+        <span class="badge">Coming soon</span>
+      </article>
+      <article class="card">
+        <h3>The Sower picture story</h3>
+        <p class="muted">Read and colour Matthew 13 — seeds on good soil.</p>
+        <span class="badge">Coming soon</span>
+      </article>
+    </div>
+  </div>
+</MainLayout>

@@ -1,0 +1,28 @@
+---
+import { primaryNav, navCurrent } from '../lib/nav'
+
+const path = Astro.url.pathname
+---
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <ul class="bottom-nav-list">
+    <li>
+      <a href="/" aria-current={navCurrent(path, '/')}>
+        <span class="bottom-icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+    </li>
+    {
+      primaryNav.map((item) => (
+        <li>
+          <a href={item.href} aria-current={navCurrent(path, item.href)}>
+            <span class="bottom-icon" aria-hidden="true">
+              {item.icon}
+            </span>
+            <span>{item.mobileLabel}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

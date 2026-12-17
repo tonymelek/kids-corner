@@ -1,0 +1,101 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro'
+import lessonsIndex from '@data/lessons/index.json'
+import orbana from '@data/lessons/orbana.json'
+import '../../styles/orbana.css'
+
+export function getStaticPaths() {
+  return lessonsIndex.lessons
+    .filter((l) => l.status === 'ready')
+    .map((l) => ({ params: { slug: l.slug } }))
+}
+
+const { slug } = Astro.params
+if (slug !== 'orbana') {
+  throw new Error(`Unknown lesson: ${slug}`)
+}
+
+const seo = orbana.seo
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: 'Discover the Coptic Orbana',
+  description: seo.description,
+  url: 'https://kids.coptic-world.com.au/lessons/orbana',
+  educationalLevel: 'Sunday school',
+  learningResourceType: 'Interactive 3D lesson',
+  inLanguage: 'en-AU',
+}
+---
+
+<MainLayout
+  title={seo.title.replace(' | Coptic World Kids', '')}
+  description={seo.description}
+  canonicalPath="/lessons/orbana"
+  jsonLd={jsonLd}
+>
+  <div class="wrap" id="orbana-lesson">
+    <header class="sanctuary-top">
+      <button type="button" class="btn btn-ghost btn-sm" data-back>← Lessons</button>
+      <div class="sanctuary-top-copy">
+        <h1>Discover the Coptic Orbana</h1>
+        <p>
+          One lesson journey: how the holy bread is made (with photos), what each sacred part means,
+          and practice at the end — the 3D Orbana follows every step.
+        </p>
+      </div>
+    </header>
+
+    <section class="seo-symbols" aria-hidden="true">
+      {
+        orbana.journey.map((step) => (
+          <article id={`journey-${step.id}`}>
+            {'title' in step && step.title && <h2>{step.title}</h2>}
+            {'text' in step && step.text && <p>{step.text}</p>}
+            {step.type === 'part' && <p>{orbana.partInfo[step.focusKey].description}</p>}
+            {step.type === 'blend' && <p>{orbana.partInfo[step.focusKey].description}</p>}
+          </article>
+        ))
+      }
+    </section>
+
+    <div class="sanctuary-frame">
+      <div class="sanctuary-viewport">
+        <div class="sanctuary-canvas">
+          <p class="sanctuary-hint">Drag to turn · scroll to zoom · tap a symbol on the loaf</p>
+
+          <div class="view-controls" role="toolbar" aria-label="Camera controls">
+            <button type="button" class="view-btn" data-view-action="zoom-out" title="Zoom out">−</button>
+            <button type="button" class="view-btn" data-view-action="zoom-in" title="Zoom in">+</button>
+            <button type="button" class="view-btn" data-view-action="top">Top</button>
+            <button type="button" class="view-btn" data-view-action="angled">Angled</button>
+            <button type="button" class="view-btn" data-view-action="close">Close-up</button>
+            <button type="button" class="view-btn" data-view-action="reset">Reset view</button>
+          </div>
+
+          <p class="sanctuary-baking" data-baking aria-live="polite">Baking the Orbana…</p>
+          <div data-orbana-stage class="sanctuary-stage" role="img" aria-label="Interactive 3D Orbana"></div>
+        </div>
+      </div>
+
+      <aside class="slide-panel" data-lesson-panel aria-label="Lesson journey">
+        <div class="slide-panel-progress" data-progress-label aria-live="polite"></div>
+        <div class="slide-panel-body" data-panel-main></div>
+
+        <div class="slide-nav" data-slide-nav>
+          <button type="button" class="btn btn-ghost btn-sm" data-slide-prev>← Back</button>
+          <div class="slide-dots" data-slide-dots></div>
+          <button type="button" class="btn btn-sun btn-sm" data-slide-next>Next →</button>
+        </div>
+      </aside>
+    </div>
+
+    <p class="footnote">
+      Educational model based on traditional Coptic Orbana symbolism. Making photos are from Wikimedia
+      Commons (similar Orthodox prosphora baking). Seal lettering and hole placement can vary — check
+      against your parish loaf.
+    </p>
+  </div>
+
+  <script src="../../scripts/orbana-lesson.ts"></script>
+</MainLayout>

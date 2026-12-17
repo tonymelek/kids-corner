@@ -1,0 +1,82 @@
+:root {
+  --nile: #2c7be5;
+  --nile-deep: #1d63c2;
+  --sun: #ffc83d;
+  --sun-soft: #ffe29a;
+  --palm: #2fb39a;
+  --palm-deep: #1e8c77;
+  --grape: #6a4bd1;
+  --grape-deep: #5436b8;
+  --berry: #ff6f91;
+  --berry-deep: #c22a50;
+  --mango: #ff9f43;
+  --ink: #22304a;
+  --ink-soft: #4f5b73;
+  --cream: #fff9ee;
+  --paper: #ffffff;
+  --line: #efe4d2;
+  --bg: var(--cream);
+  --surface: var(--paper);
+  --surface-2: #fff3dc;
+  --text: var(--ink);
+  --muted: var(--ink-soft);
+  --shadow: 0 6px 0 rgba(34, 48, 74, 0.1), 0 14px 30px rgba(34, 48, 74, 0.08);
+  --shadow-press: 0 2px 0 rgba(34, 48, 74, 0.12);
+  --sec-watch: var(--nile-deep);
+  --sec-watch-ink: #fff;
+  --sec-read: var(--sun);
+  --sec-read-ink: #24304a;
+  --sec-quiz: var(--grape);
+  --sec-quiz-ink: #fff;
+  --sec-games: var(--palm);
+  --sec-games-ink: #12324f;
+  --hero-a: #ddf1ff;
+  --hero-b: #fff1c9;
+  --r-sm: 14px;
+  --r-md: 22px;
+  --r-lg: 32px;
+  --r-xl: 44px;
+  --tap: 48px;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Fredoka', system-ui, sans-serif;
+  --font-coptic: 'Noto Sans Coptic', 'CopticLiturgical', 'Fredoka', sans-serif;
+  --focus: #e8456b;
+  color-scheme: light;
+}
+
+[data-theme='evening'] {
+  --bg: #1b2340;
+  --surface: #252e52;
+  --surface-2: #2e3861;
+  --text: #f4f1ff;
+  --muted: #c3c9e6;
+  --line: #35406e;
+  --ink: #f4f1ff;
+  --ink-soft: #c3c9e6;
+  --cream: var(--bg);
+  --paper: var(--surface);
+  --shadow: 0 6px 0 rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.25);
+  --hero-a: #2a3768;
+  --hero-b: #3b3466;
+  --sec-watch: #4c97f0;
+  --sec-watch-ink: #0f1a33;
+  --sec-read: #ffd766;
+  --sec-read-ink: #24304a;
+  --sec-quiz: #9b84f0;
+  --sec-quiz-ink: #1b1540;
+  --sec-games: #4fcbb4;
+  --sec-games-ink: #0e2b26;
+  --nile-deep: #3e86e0;
+  --focus: #ffd766;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

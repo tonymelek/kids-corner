@@ -1,0 +1,44 @@
+---
+import MainLayout from '../layouts/MainLayout.astro'
+import LumiMascot from '../components/LumiMascot.astro'
+import seo from '@data/seo/quiz.json'
+import '../styles/games.css'
+---
+
+<MainLayout
+  title="Quiz"
+  description="Gentle Bible quiz with kid-friendly feedback."
+  canonicalPath="/quiz"
+  jsonLd={seo}
+>
+  <div class="wrap" id="site-quiz">
+    <header class="page-head">
+      <h1>Story quiz</h1>
+      <p class="muted" data-progress>Question 1 of 5</p>
+      <div class="progress sun" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <span data-progress-bar style="width: 0%"></span>
+      </div>
+    </header>
+
+    <div class="quiz-lumi" data-quiz-active>
+      <LumiMascot size="inline" />
+      <p class="lumi-bubble" data-lumi-msg>Keep going!</p>
+    </div>
+
+    <h2 data-prompt style="margin-top: 20px"></h2>
+    <div data-choices style="margin-top: 12px"></div>
+    <div data-feedback hidden style="margin-top: 16px">
+      <p data-feedback-text></p>
+      <button type="button" class="btn btn-grape" data-next hidden>Next question</button>
+    </div>
+
+    <div class="card" data-done hidden style="margin-top: 24px">
+      <h2>You did it!</h2>
+      <p class="muted">Your stars:</p>
+      <p style="font-size: 36px" data-stars aria-live="polite"></p>
+      <a class="btn btn-blue" href="/games">Play a game</a>
+    </div>
+  </div>
+
+  <script src="../scripts/site-quiz.ts"></script>
+</MainLayout>

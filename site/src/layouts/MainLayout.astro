@@ -1,0 +1,105 @@
+---
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import BottomNav from '../components/BottomNav.astro'
+import type { PageMeta } from '../lib/pages'
+import '../styles/global.css'
+
+interface Props extends PageMeta {
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
+}
+
+const {
+  title,
+  description,
+  robots = 'index, follow',
+  canonicalPath,
+  ogImage = '/favicon.svg',
+  jsonLd,
+} = Astro.props
+
+const site = Astro.site ?? new URL('https://kids.coptic-world.com.au')
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href
+const fullTitle = title.includes('Coptic World Kids') ? title : `${title} · Coptic World Kids`
+const ogUrl = canonical
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coptic World Kids" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={new URL(ogImage, site).href} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Noto+Sans+Coptic&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      ;(function () {
+        var k = 'cwk-theme'
+        var q = new URLSearchParams(location.search).get('theme')
+        var t = q === 'evening' ? 'evening' : q === 'day' ? 'day' : null
+        if (!t) {
+          try {
+            t = localStorage.getItem(k) === 'evening' ? 'evening' : 'day'
+          } catch (e) {
+            t = 'day'
+          }
+        } else {
+          try {
+            localStorage.setItem(k, t)
+          } catch (e) {}
+        }
+        if (t === 'evening') document.documentElement.setAttribute('data-theme', 'evening')
+      })()
+    </script>
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
+  </head>
+  <body class="has-bottom-nav">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <BottomNav />
+    <script>
+      import { bootTheme, toggleTheme } from '../lib/theme.ts'
+
+      bootTheme()
+      const btn = document.getElementById('theme-toggle')
+      btn?.addEventListener('click', () => {
+        const next = toggleTheme()
+        btn.textContent = next === 'evening' ? '☀️' : '🌙'
+        btn.setAttribute(
+          'aria-label',
+          next === 'evening' ? 'Switch to daytime colours' : 'Switch to evening colours',
+        )
+      })
+      if (document.documentElement.getAttribute('data-theme') === 'evening') {
+        btn && (btn.textContent = '☀️')
+      }
+    </script>
+  </body>
+</html>

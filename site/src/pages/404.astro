@@ -1,0 +1,18 @@
+---
+import MainLayout from '../layouts/MainLayout.astro'
+import LumiMascot from '../components/LumiMascot.astro'
+---
+
+<MainLayout
+  title="Page not found"
+  description="This page is not on Coptic World Kids."
+  robots="noindex, follow"
+  canonicalPath="/404"
+>
+  <div class="wrap" style="text-align: center; padding: 48px 0">
+    <LumiMascot size="inline" />
+    <h1 style="margin-top: 16px">We could not find that page</h1>
+    <p class="muted">Let's go back somewhere friendly.</p>
+    <a class="btn btn-blue" href="/">Home</a>
+  </div>
+</MainLayout>

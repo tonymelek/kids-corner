@@ -1,0 +1,112 @@
+---
+import MainLayout from '../layouts/MainLayout.astro'
+import SectionTile from '../components/SectionTile.astro'
+import LumiMascot from '../components/LumiMascot.astro'
+import lessonsIndex from '@data/lessons/index.json'
+import seo from '@data/seo/index.json'
+
+const letters = ['Ⲁ', 'Ⲃ', 'Ⲅ', 'Ⲇ', 'Ⲉ', 'Ⲍ', 'Ⲏ', 'Ⲑ', 'Ⲓ', 'Ⲕ', 'Ⲗ', 'Ⲙ']
+const dayLetter = letters[new Date().getDate() % letters.length]
+---
+
+<MainLayout
+  title="Coptic World Kids"
+  description="A safe, ad-free place for Sunday school children to watch Bible stories, colour, try quizzes and play gentle word games."
+  canonicalPath="/"
+  jsonLd={seo}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="badge">Hello, friend!</p>
+        <h1>Stories, songs &amp; games from our Coptic family</h1>
+        <p class="hero-lead">
+          Watch gentle videos, try a quiz, play word games, and explore the holy Orbana in 3D — no ads,
+          no accounts.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-blue" href="/watch">Start watching</a>
+          <a class="btn btn-palm" href="/games">Play a game</a>
+        </div>
+        <div class="safety-badges">
+          <span>Ad-free</span>
+          <span>No tracking</span>
+          <span>Kind feedback</span>
+        </div>
+      </div>
+      <div class="hero-lumi">
+        <LumiMascot waving />
+        <p class="lumi-speech">Hi! <span class="coptic" lang="cop">ⲭⲉⲣⲉ</span> means hello!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>What would you like to do?</h2>
+    <p class="muted">Watch · Lessons · Quiz · Play</p>
+    <div class="tile-grid tile-grid-home">
+      <SectionTile
+        href="/watch"
+        title="Watch"
+        blurb="Bible stories and Mark &amp; Abouna Mark."
+        cta="Open Watch"
+        variant="watch"
+      />
+      <SectionTile
+        href="/lessons"
+        title="Lessons"
+        blurb="Interactive Sunday school — starting with the Orbana in 3D."
+        cta="Browse lessons"
+        variant="read"
+      />
+      <SectionTile
+        href="/quiz"
+        title="Quiz"
+        blurb="Five gentle questions with stars."
+        cta="Try the quiz"
+        variant="quiz"
+      />
+      <SectionTile
+        href="/games"
+        title="Games"
+        blurb="Guess the Word and crossword fun."
+        cta="Play"
+        variant="games"
+      />
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Lessons</h2>
+    <p class="muted">More interactive lessons will appear here.</p>
+    <div class="scroll-row">
+      {
+        lessonsIndex.lessons.map((lesson) => (
+          <a class="card watch-card" href={`/lessons/${lesson.slug}`} style="min-width: 260px">
+            <p class="badge">{lesson.kind}</p>
+            <h3>{lesson.title}</h3>
+            <p class="muted">{lesson.subtitle}</p>
+            <span class="btn btn-sun btn-sm">Open lesson</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Coptic letter of the day</h2>
+    <p class="muted">Say it with your teacher at Sunday school.</p>
+    <p class="letter-day coptic" lang="cop">{dayLetter}</p>
+  </section>
+
+  <section class="section wrap">
+    <h2>Sticker book</h2>
+    <p class="muted">Stickers unlock on this device when you finish games and quizzes.</p>
+    <div class="sticker-row" id="sticker-book">
+      <div class="sticker locked" title="Finish the quiz">?</div>
+      <div class="sticker locked">?</div>
+      <div class="sticker locked">?</div>
+      <div class="sticker locked">?</div>
+    </div>
+  </section>
+</MainLayout>

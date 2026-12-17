@@ -1,0 +1,50 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro'
+import seo from '@data/seo/games.json'
+---
+
+<MainLayout
+  title="Games"
+  description="Guess the Word, Bible crossword, and Orbana activities."
+  canonicalPath="/games"
+  jsonLd={seo}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Games</h1>
+      <p class="muted">Gentle word games — no timers, no pressure.</p>
+    </header>
+    <div class="game-hub">
+      <a class="card game-card" href="/games/guess-the-word">
+        <p class="badge">Word game</p>
+        <h3>Guess the Word</h3>
+        <p class="muted">Bible names and Coptic words with six candles.</p>
+      </a>
+      <a class="card game-card" href="/games/crossword">
+        <p class="badge">Puzzle</p>
+        <h3>Bible Names Crossword</h3>
+        <p class="muted">7×7 grid with hints.</p>
+      </a>
+      <a class="card game-card" href="/quiz">
+        <p class="badge">Quiz</p>
+        <h3>Story Quiz</h3>
+        <p class="muted">Five gentle questions with our lion friend.</p>
+      </a>
+      <a class="card game-card" href="/lessons">
+        <p class="badge">Lessons</p>
+        <h3>Discover the Coptic Orbana</h3>
+        <p class="muted">3D lesson with quiz and match — more lessons coming.</p>
+      </a>
+      <article class="card game-card">
+        <p class="badge">Soon</p>
+        <h3>Word Search</h3>
+        <p class="muted">Coming soon.</p>
+      </article>
+      <article class="card game-card">
+        <p class="badge">Soon</p>
+        <h3>Memory Match</h3>
+        <p class="muted">Coming soon.</p>
+      </article>
+    </div>
+  </div>
+</MainLayout>

@@ -1,0 +1,32 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro'
+import '../../styles/games.css'
+---
+
+<MainLayout
+  title="Guess the Word"
+  description="Guess Bible names and Coptic words — six candles, gentle clues."
+  canonicalPath="/games/guess-the-word"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Guess the Word</h1>
+      <p class="muted">Light the candles by guessing letters before they go out.</p>
+    </header>
+
+    <div class="guess-sky" id="guess-game">
+      <div class="mode-tabs">
+        <button type="button" class="btn btn-ghost btn-sm btn-active" data-mode="bible">Bible names</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-mode="coptic">Coptic words</button>
+      </div>
+      <div class="candle-row" data-candles aria-hidden="true"></div>
+      <p data-clue></p>
+      <p class="guess-word" data-word aria-live="polite"></p>
+      <p data-status></p>
+      <p class="muted" data-reveal hidden></p>
+      <div class="game-keyboard" data-keyboard></div>
+    </div>
+  </div>
+
+  <script src="../../scripts/guess-the-word.ts"></script>
+</MainLayout>
