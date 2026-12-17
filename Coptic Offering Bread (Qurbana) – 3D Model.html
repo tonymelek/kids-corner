@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coptic Offering Bread (Qurbana) – 3D Model</title>
+<meta name="claude:search" content="An interactive 3D model of a Coptic Orthodox offering bread (Qurbana, Korban) built with Three.js. The round risen loaf carries the stamped seal with the Greek Trisagion around the rim, twelve small seals and a central cross. Drag to orbit, scroll to zoom. Also called prosphora or communion bread.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🍞</text></svg>">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--fg:#f1e6d0;--bg:#14110e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+canvas{display:block}
+#ui{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{background:rgba(30,24,18,.75);color:var(--fg);border:1px solid rgba(241,230,208,.3);padding:8px 14px;border-radius:20px;font:14px Georgia,serif;cursor:pointer;backdrop-filter:blur(6px)}
+button:hover{background:rgba(70,55,38,.85)}
+h1{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;margin:0;font-size:17px;font-weight:normal;letter-spacing:.06em;opacity:.85;pointer-events:none}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);font-size:16px}
+</style>
+</head>
+<body>
+<h1>Coptic Offering Bread · Qurbana</h1>
+<div id="load">Baking…</div>
+<div id="ui"><button id="b1">Top view</button><button id="b2">Angled view</button><button id="b3">Close-up</button><button id="b4">Auto-rotate</button></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+function build(){
+const TAU=Math.PI*2;
+// ---------- noise helpers ----------
+const h2=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+const sm=t=>t*t*(3-2*t);
+function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),u=sm(x-xi),v=sm(y-yi);
+ const a=h2(xi,yi),b=h2(xi+1,yi),c=h2(xi,yi+1),d=h2(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+// ---------- height map of the stamped seal ----------
+const W=1024,C=W/2;
+const hRaw=cv(W,W),hg=hRaw.getContext('2d');
+hg.fillStyle='rgb(128,128,128)';hg.fillRect(0,0,W,W);
+hg.fillStyle='rgb(74,74,74)';hg.beginPath();hg.arc(C,C,322,0,TAU);hg.fill();
+const RAISE='rgb(215,215,215)';
+hg.strokeStyle=RAISE;hg.fillStyle=RAISE;hg.lineCap='square';
+hg.lineWidth=9;hg.beginPath();hg.arc(C,C,310,0,TAU);hg.stroke();
+hg.lineWidth=6;hg.beginPath();hg.arc(C,C,233,0,TAU);hg.stroke();
+// Trisagion in Greek around the rim
+const txt='ⲀⲄⲒⲞⲤ ⲞⲐⲈⲞⲤ ⲀⲄⲒⲞⲤ ⲒⲤⲬⲨⲢⲞⲤ ⲀⲄⲒⲞⲤ ⲀⲐⲀⲚⲀⲦⲞⲤ ';
+function cross(x,y,L,w,f){hg.fillRect(x-w/2,y-L,w,2*L);hg.fillRect(x-L,y-w/2,2*L,w);
+ hg.fillRect(x-f,y-L,2*f,8);hg.fillRect(x-f,y+L-8,2*f,8);hg.fillRect(x-L,y-f,8,2*f);hg.fillRect(x+L-8,y-f,8,2*f)}
+hg.font='46px "Noto Sans Coptic","Antinoou","New Athena Unicode","Segoe UI Historic",serif';hg.lineWidth=2.4;hg.textAlign='center';hg.textBaseline='middle';
+for(let i=0;i<txt.length;i++){hg.save();hg.translate(C,C);hg.rotate(i*TAU/txt.length);hg.translate(0,-268);hg.fillText(txt[i],0,0);hg.strokeText(txt[i],0,0);hg.restore()}
+// twelve small seals
+for(let k=0;k<12;k++){hg.save();hg.translate(C,C);hg.rotate(k*TAU/12);hg.translate(0,-184);cross(0,0,32,18,13);
+ hg.restore()}
+// central square and cross
+hg.lineWidth=9;hg.strokeRect(C-94,C-94,188,188);
+cross(C,C,74,38,27);
+// the five holes (five wounds): centre + four arms
+hg.fillStyle='rgb(0,0,0)';
+for(const [dx,dy,rr] of [[0,0,14],[0,-50,11],[0,50,11],[-50,0,11],[50,0,11]]){hg.beginPath();hg.arc(C+dx,C+dy,rr,0,TAU);hg.fill()}
+const hBlur=cv(W,W),bg=hBlur.getContext('2d');
+try{bg.filter='blur(2.2px)'}catch(e){}
+bg.drawImage(hRaw,0,0);
+const hd=bg.getImageData(0,0,W,W).data;
+
+// ---------- colour texture ----------
+const colC=cv(W,W),cg=colC.getContext('2d'),img=cg.createImageData(W,W),o=img.data;
+const cream=[238,220,172],gold=[208,160,88];
+for(let py=0;py<W;py++)for(let px=0;px<W;px++){
+ const i=(py*W+px)*4,x=px/W*2-1,z=py/W*2-1,r=Math.hypot(x,z);
+ const n=vn(px/45,py/45)*.5+vn(px/10,py/10)*.3+vn(px/2.6,py/2.6)*.2;
+ const edge=Math.min(1,r/.94);
+ let t=Math.pow(edge,3)*.75+(n-.5)*.35+(vn(px/200+9,py/200)-.5)*.3;
+ t=Math.max(0,Math.min(1,t));
+ const hv=hd[i]/255,sh=(.8+.34*hv+(h2(px,py)-.5)*.05)*(hv<.12?.6:1);
+ o[i]=(cream[0]+(gold[0]-cream[0])*t)*sh;o[i+1]=(cream[1]+(gold[1]-cream[1])*t)*sh;o[i+2]=(cream[2]+(gold[2]-cream[2])*t)*sh;o[i+3]=255}
+cg.putImageData(img,0,0);
+for(let k=0;k<900;k++){const a=Math.random()*TAU,rr=Math.sqrt(Math.random())*.9*C;
+ cg.fillStyle=Math.random()<.6?'rgba(160,110,55,.22)':'rgba(255,248,230,.25)';
+ cg.beginPath();cg.arc(C+Math.cos(a)*rr,C+Math.sin(a)*rr,1+Math.random()*2.6,0,TAU);cg.fill()}
+
+// ---------- scene ----------
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x14110e);scene.fog=new THREE.Fog(0x14110e,6,12);
+const cam=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.05,50);cam.position.set(0,1.7,2.5);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ctl.target.set(0,.1,0);ctl.enableDamping=true;ctl.minDistance=.9;ctl.maxDistance=6;ctl.maxPolarAngle=Math.PI/2-.03;ctl.autoRotate=true;ctl.autoRotateSpeed=.8;
+
+scene.add(new THREE.HemisphereLight(0xfff4e2,0x20160c,.75));
+const key=new THREE.DirectionalLight(0xffecd2,1.6);key.position.set(2.5,4,2);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.5,far:12});
+key.shadow.bias=-.0004;key.shadow.normalBias=.012;scene.add(key);
+const rim=new THREE.DirectionalLight(0x9fb4ff,.35);rim.position.set(-3,2,-3);scene.add(rim);
+
+// ---------- table ----------
+const tc=cv(512,512),tg=tc.getContext('2d');tg.fillStyle='#3a2616';tg.fillRect(0,0,512,512);
+for(let k=0;k<260;k++){tg.fillStyle=`rgba(${Math.random()<.5?'20,12,6':'90,60,34'},${.06+Math.random()*.1})`;tg.fillRect(0,Math.random()*512,512,1+Math.random()*5)}
+const tt=new THREE.CanvasTexture(tc);tt.wrapS=tt.wrapT=THREE.RepeatWrapping;tt.repeat.set(4,4);tt.encoding=THREE.sRGBEncoding;tt.anisotropy=8;
+const table=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({map:tt,roughness:.75}));
+table.rotation.x=-Math.PI/2;table.position.y=-.003;table.receiveShadow=true;scene.add(table);
+
+// ---------- bread ----------
+const Rt=.94,nR=340,nS=720;
+const wob=th=>1+.022*(vn(Math.cos(th)*2.2+5,Math.sin(th)*2.2+5)-.5)+.008*(vn(Math.cos(th)*9,Math.sin(th)*9)-.5);
+const g3=r=>Math.pow(Math.min(1,r/Rt),3);
+function sampleH(x,z){const fx=(x+1)/2*(W-1),fy=(z+1)/2*(W-1),x0=Math.floor(fx),y0=Math.floor(fy),u=fx-x0,v=fy-y0;
+ const f=(a,b)=>hd[(Math.min(W-1,b)*W+Math.min(W-1,a))*4];
+ return f(x0,y0)*(1-u)*(1-v)+f(x0+1,y0)*u*(1-v)+f(x0,y0+1)*(1-u)*v+f(x0+1,y0+1)*u*v}
+const pos=new Float32Array((nR+1)*nS*3),uv=new Float32Array((nR+1)*nS*2),idx=[];
+for(let i=0;i<=nR;i++){const r=Rt*i/nR;
+ for(let j=0;j<nS;j++){const th=j/nS*TAU,x=r*Math.cos(th),z=r*Math.sin(th),k=i*nS+j;
+  let y=.19+.06*(1-(r/Rt)*(r/Rt));
+  y+=(sampleH(x,z)-128)/255*.075;
+  const lump=r>.66?1:.3,w=1-sm(Math.max(0,Math.min(1,(r-.8)/.14)));
+  y+=((vn(x*2.5+7,z*2.5)-.5)*.02+(vn(x*14,z*14)-.5)*.004)*lump*w;
+  const f=1+(wob(th)-1)*g3(r);
+  pos[k*3]=x*f;pos[k*3+1]=y;pos[k*3+2]=z*f;uv[k*2]=(x+1)/2;uv[k*2+1]=.5-z/2}}
+for(let i=0;i<nR;i++)for(let j=0;j<nS;j++){const j2=(j+1)%nS,a=i*nS+j,b=(i+1)*nS+j,c=i*nS+j2,d=(i+1)*nS+j2;idx.push(a,c,b,c,d,b)}
+const tg0=new THREE.BufferGeometry();tg0.setAttribute('position',new THREE.BufferAttribute(pos,3));tg0.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+tg0.setIndex(idx);tg0.computeVertexNormals();
+const topTex=new THREE.CanvasTexture(colC);topTex.encoding=THREE.sRGBEncoding;topTex.anisotropy=16;
+const top=new THREE.Mesh(tg0,new THREE.MeshStandardMaterial({map:topTex,roughness:.88,metalness:0}));
+top.castShadow=top.receiveShadow=true;
+
+// side + bottom
+const sc=cv(512,256),sg=sc.getContext('2d'),gr=sg.createLinearGradient(0,0,0,256);
+gr.addColorStop(0,'#ecd9a8');gr.addColorStop(.45,'#dcb978');gr.addColorStop(1,'#b8843f');sg.fillStyle=gr;sg.fillRect(0,0,512,256);
+for(let k=0;k<4000;k++){sg.fillStyle=`rgba(${Math.random()<.5?'120,80,35':'255,245,220'},${Math.random()*.18})`;sg.fillRect(Math.random()*512,Math.random()*256,1+Math.random()*3,1+Math.random()*2)}
+const sTex=new THREE.CanvasTexture(sc);sTex.encoding=THREE.sRGBEncoding;sTex.anisotropy=8;
+const curve=new THREE.SplineCurve([[.88,0],[.95,.012],[.99,.04],[1,.09],[.995,.14],[.975,.175],[.94,.19]].map(p=>new THREE.Vector2(p[0],p[1])));
+const lp=[new THREE.Vector2(0,0),...curve.getPoints(40)];
+const lg=new THREE.LatheGeometry(lp,180),lpA=lg.attributes.position;
+for(let k=0;k<lpA.count;k++){const x=lpA.getX(k),z=lpA.getZ(k),r=Math.hypot(x,z);if(r>0){const f=1+(wob(Math.atan2(z,x)<0?Math.atan2(z,x)+TAU:Math.atan2(z,x))-1)*g3(r);
+ lpA.setX(k,x*f);lpA.setZ(k,z*f);lpA.setY(k,lpA.getY(k)+(vn(x*8,z*8)-.5)*.004*(r>.8?1:0))}}
+lg.computeVertexNormals();
+const side=new THREE.Mesh(lg,new THREE.MeshStandardMaterial({map:sTex,roughness:.9,side:THREE.DoubleSide}));
+side.castShadow=side.receiveShadow=true;
+
+const bread=new THREE.Group();bread.add(top,side);bread.scale.setScalar(1);scene.add(bread);
+
+// ---------- UI ----------
+const go=(p,t)=>{cam.position.set(...p);ctl.target.set(...t);ctl.update()};
+b1.onclick=()=>{ctl.autoRotate=false;go([0,3.4,.001],[0,.1,0])};
+b2.onclick=()=>go([0,1.7,2.5],[0,.1,0]);
+b3.onclick=()=>{ctl.autoRotate=false;go([0,.9,1.1],[0,.15,0])};
+b4.onclick=()=>ctl.autoRotate=!ctl.autoRotate;
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+document.getElementById('load').remove();
+(function loop(){requestAnimationFrame(loop);ctl.update();renderer.render(scene,cam)})();
+}
+Promise.race([document.fonts.load('46px "Noto Sans Coptic"','ⲀⲄⲒⲞⲤⲐⲈⲬⲨⲢⲚⲦ'),new Promise(r=>setTimeout(r,5000))]).then(build,build);
+</script>
+</body>
+</html>
