@@ -1,0 +1,34 @@
+{
+  "questions": [
+    {
+      "prompt": "Who built a big ark to save his family and the animals?",
+      "choices": ["David", "Noah", "Jonah", "Peter"],
+      "answerIndex": 1,
+      "explain": "Noah trusted God and built the ark."
+    },
+    {
+      "prompt": "Who led the Israelites out of Egypt?",
+      "choices": ["Moses", "Samuel", "Joseph", "Mark"],
+      "answerIndex": 0,
+      "explain": "God called Moses from the burning bush."
+    },
+    {
+      "prompt": "Who is the mother of Jesus, whom we call the Theotokos?",
+      "choices": ["Esther", "Ruth", "Mary", "Sarah"],
+      "answerIndex": 2,
+      "explain": "Mary said yes to God with great faith."
+    },
+    {
+      "prompt": "How many Apostles did Jesus choose?",
+      "choices": ["7", "10", "12", "40"],
+      "answerIndex": 2,
+      "explain": "Twelve Apostles carried the Gospel to the world."
+    },
+    {
+      "prompt": "What do we often say at the end of a prayer?",
+      "choices": ["Alleluia", "Amen", "Hello", "David"],
+      "answerIndex": 1,
+      "explain": "Amen means “so be it” — we agree with God in prayer."
+    }
+  ]
+}

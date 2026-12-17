@@ -1,0 +1,55 @@
+{
+  "filters": ["All", "Bible stories", "Mark & Abouna Mark", "Songs"],
+  "rows": [
+    {
+      "title": "Bible Stories",
+      "items": [
+        {
+          "title": "The Sower",
+          "ref": "Matthew 13:1–9",
+          "status": "placeholder",
+          "duration": "6 min"
+        },
+        {
+          "title": "The Good Samaritan",
+          "ref": "Luke 10:25–37",
+          "status": "placeholder",
+          "duration": "7 min"
+        },
+        {
+          "title": "Noah and the Ark",
+          "status": "soon"
+        },
+        {
+          "title": "Daniel and the Lions",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "title": "Mark and Abouna Mark",
+      "items": [
+        {
+          "title": "Episode 1 — Mark, Habibi!",
+          "status": "ready",
+          "duration": "5 min",
+          "youtubeId": "-K6p_52pzBs"
+        },
+        {
+          "title": "Episode 2 — Why Do We Kiss the Cross?",
+          "status": "ready",
+          "duration": "5 min",
+          "youtubeId": "hJlgREB5i_Y"
+        },
+        { "title": "Episode 3", "status": "soon" }
+      ]
+    },
+    {
+      "title": "Coptic Letters & Songs",
+      "items": [
+        { "title": "Coptic Alphabet Song", "status": "soon" },
+        { "title": "Jesus and the Fishermen", "status": "soon" }
+      ]
+    }
+  ]
+}

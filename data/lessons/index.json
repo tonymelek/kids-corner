@@ -1,0 +1,19 @@
+{
+  "lessons": [
+    {
+      "slug": "orbana",
+      "id": "orbana",
+      "title": "Discover the Coptic Orbana",
+      "subtitle": "Explore the holy bread in 3D — crosses, wounds, and meaning.",
+      "kind": "interactive",
+      "duration": "15–20 min",
+      "status": "ready",
+      "tags": [
+        "Liturgy",
+        "3D",
+        "Quiz"
+      ],
+      "section": "quiz"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "bibleNames": [
+    { "word": "NOAH", "clue": "He built a big ark for his family and the animals." },
+    { "word": "MOSES", "clue": "God spoke to him from a burning bush, and he led the Israelites out of Egypt." },
+    { "word": "DAVID", "clue": "The shepherd boy who became king of Israel." },
+    { "word": "JONAH", "clue": "He was swallowed by a great fish and spent three days inside it." },
+    { "word": "MARY", "clue": "The mother of Jesus, whom we call the Theotokos." },
+    { "word": "DANIEL", "clue": "God protected him in the lions' den." },
+    { "word": "ESTHER", "clue": "She helped save her people with courage and prayer." },
+    { "word": "PETER", "clue": "A fisherman who became a leader among the Apostles." },
+    { "word": "RUTH", "clue": "She told Naomi, \"Your people shall be my people.\"" },
+    { "word": "SAMUEL", "clue": "God called him as a boy while he served in the temple." },
+    { "word": "JOSEPH", "clue": "He cared for Mary and Jesus in Egypt." },
+    { "word": "MARK", "clue": "The Gospel writer linked with Abouna Mark in our stories." }
+  ],
+  "copticWords": [
+    {
+      "word": "ⲭⲉⲣⲉ",
+      "pronunciation": "shere",
+      "meaning": "hello (a greeting)",
+      "hint": "A friendly greeting",
+      "needsTeacherReview": true
+    },
+    {
+      "word": "ⲁⲗⲗⲏⲗⲟⲩⲓⲁ",
+      "pronunciation": "alleluia",
+      "meaning": "alleluia (praise the Lord)",
+      "hint": "A joyful word of praise",
+      "needsTeacherReview": true
+    },
+    {
+      "word": "ⲁⲙⲏⲛ",
+      "pronunciation": "amen",
+      "meaning": "amen",
+      "hint": "We say it at the end of a prayer",
+      "needsTeacherReview": true
+    },
+    {
+      "word": "ⲫⲛⲟⲩϯ",
+      "pronunciation": "ephnouti",
+      "meaning": "God",
+      "hint": "The One who made everything",
+      "needsTeacherReview": true
+    },
+    {
+      "word": "ⲡϭⲟⲓⲥ",
+      "pronunciation": "epchois",
+      "meaning": "the Lord",
+      "hint": "A name we use for God",
+      "needsTeacherReview": true
+    },
+    {
+      "word": "ⲭⲣⲓⲥⲧⲟⲥ",
+      "pronunciation": "ekhristos",
+      "meaning": "Christ",
+      "hint": "The Anointed One",
+      "needsTeacherReview": true
+    }
+  ]
+}

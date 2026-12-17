@@ -1,0 +1,219 @@
+{
+  "partInfo": {
+    "center": {
+      "category": "The Spadikon",
+      "title": "Central cross",
+      "description": "The Spadikon is the Lordly centre of the Orbana. It represents our Lord Jesus Christ — the centre of our faith and the source of our salvation.",
+      "hint": "Christ stands at the heart of the Church."
+    },
+    "apostles": {
+      "category": "The Apostles",
+      "title": "Twelve surrounding crosses",
+      "description": "Twelve crosses surround the Spadikon. They represent the twelve Apostles, who followed Jesus and carried His Gospel to the world.",
+      "hint": "Count the crosses around Christ."
+    },
+    "holes": {
+      "category": "The Five Wounds",
+      "title": "Five holes",
+      "description": "Five holes are pierced before baking. They remind us of Christ’s Passion: the three nails, the crown of thorns, and the spear that pierced His side.",
+      "hint": "Love shown through His wounds."
+    },
+    "inscription": {
+      "category": "The Trisagion",
+      "title": "The holy inscription",
+      "description": "Around the seal runs the Trisagion hymn: Holy God, Holy Mighty, Holy Immortal. Lettering can vary between parish stamps.",
+      "hint": "The hymn of the angels and the Church."
+    },
+    "circle": {
+      "category": "The Bread",
+      "title": "The circular Orbana",
+      "description": "The Orbana is round like eternity — Christ has no beginning and no end. He is the Alpha and the Omega, the Sun of Righteousness.",
+      "hint": "No beginning, and no end."
+    }
+  },
+  "sacredFeatures": [
+    {
+      "key": "circle",
+      "label": "Circular bread",
+      "listOnly": true
+    },
+    {
+      "key": "center",
+      "label": "The Spadikon"
+    },
+    {
+      "key": "apostles",
+      "label": "Twelve crosses"
+    },
+    {
+      "key": "holes",
+      "label": "Five wounds"
+    },
+    {
+      "key": "inscription",
+      "label": "Trisagion band"
+    }
+  ],
+  "journey": [
+    {
+      "id": "welcome",
+      "type": "welcome",
+      "title": "The holy bread of the Liturgy",
+      "text": "Follow one journey: how the Orbana is made, what each symbol means, and how the 3D loaf highlights each part as you go."
+    },
+    {
+      "id": "make-flour",
+      "type": "making",
+      "title": "Fine wheat flour",
+      "text": "We begin with good wheat flour — prepared with care for the holy offering (parishes use leavened, unsalted bread).",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Wheat_flour.jpg",
+      "imageAlt": "A bowl of wheat flour",
+      "credit": "Wikimedia Commons — Wheat flour"
+    },
+    {
+      "id": "make-knead",
+      "type": "making",
+      "title": "Knead with prayer",
+      "text": "The dough is kneaded slowly and prayed over — work until it is smooth and ready to shape.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/db/Kneading_bread_dough.jpg",
+      "imageAlt": "Hands kneading bread dough on a table",
+      "credit": "Wikimedia Commons — Kneading bread dough"
+    },
+    {
+      "id": "make-round",
+      "type": "blend",
+      "title": "Shape a round loaf",
+      "text": "The dough is formed into a circle — the shape of the finished Orbana.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/23-prosphore.jpg",
+      "imageAlt": "Round loaves prepared for baking in a prosphora kitchen",
+      "credit": "Wikimedia Commons — Prosphora kitchen (23-prosphore)",
+      "focusKey": "circle"
+    },
+    {
+      "id": "make-stamp",
+      "type": "blend",
+      "title": "Press the holy seal",
+      "text": "A wooden stamp is pressed into the dough, leaving the sacred design — including the Lordly centre, the Spadikon.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Print_prosphora_%28Georgia%29_%281%29.jpg",
+      "imageAlt": "Pressing a prosphora seal into bread dough",
+      "credit": "Wikimedia Commons — Print prosphora (Georgia)",
+      "focusKey": "center"
+    },
+    {
+      "id": "part-apostles",
+      "type": "part",
+      "focusKey": "apostles"
+    },
+    {
+      "id": "make-holes",
+      "type": "blend",
+      "title": "Pierce five holes",
+      "text": "Before baking, five holes are pierced in the loaf — a sign remembered in the seal and in the finished bread.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/22-prosphore.jpg",
+      "imageAlt": "Prepared prosphora loaves with seals before baking",
+      "credit": "Wikimedia Commons — Prosphora kitchen (22-prosphore)",
+      "focusKey": "holes"
+    },
+    {
+      "id": "part-inscription",
+      "type": "part",
+      "focusKey": "inscription"
+    },
+    {
+      "id": "make-bake",
+      "type": "making",
+      "title": "Bake for the Liturgy",
+      "text": "The bread is baked fresh and brought to church for the Divine Liturgy — Christ, the living Bread, gives Himself to us.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Prosphora1.jpg",
+      "imageAlt": "Baked round prosphora loaf with a stamped cross seal",
+      "credit": "Wikimedia Commons — Prosphora1",
+      "focusKey": "circle"
+    },
+    {
+      "id": "revision",
+      "type": "revision",
+      "title": "Quick revision",
+      "text": "All the sacred parts on one Orbana. Tap a row to jump back to that moment in the lesson."
+    },
+    {
+      "id": "practice",
+      "type": "practice",
+      "title": "Practice what you learned",
+      "text": "Try numbering the parts, answer a few questions, or play the match game — the 3D Orbana stays on screen."
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q1",
+      "focusKey": "apostles",
+      "prompt": "How many small crosses surround the central Spadikon?",
+      "choices": ["8", "10", "12"],
+      "answerIndex": 2,
+      "explain": "Twelve crosses represent the twelve Apostles."
+    },
+    {
+      "id": "q2",
+      "focusKey": "center",
+      "prompt": "What does the central Spadikon represent?",
+      "choices": ["The angels", "Our Lord Jesus Christ", "The priest"],
+      "answerIndex": 1,
+      "explain": "The Spadikon is the Lordly centre — Christ."
+    },
+    {
+      "id": "q3",
+      "focusKey": "circle",
+      "prompt": "Which geometric shape is the Orbana?",
+      "choices": ["A square", "A circle", "A triangle"],
+      "answerIndex": 1,
+      "explain": "The Orbana is a circle — like eternity, with no beginning and no end."
+    },
+    {
+      "id": "q4",
+      "focusKey": "holes",
+      "prompt": "What do the five holes remind us of?",
+      "choices": ["The five loaves", "The five books of Moses", "The wounds of Christ"],
+      "answerIndex": 2,
+      "explain": "Three nails, the crown of thorns, and the spear."
+    },
+    {
+      "id": "q5",
+      "focusKey": "inscription",
+      "prompt": "What hymn is linked to the inscription around the seal?",
+      "choices": ["The Trisagion", "The Lord's Prayer", "Psalm 150"],
+      "answerIndex": 0,
+      "explain": "Holy God, Holy Mighty, Holy Immortal — the Trisagion."
+    }
+  ],
+  "matchPairs": [
+    {
+      "id": "m1",
+      "symbol": "Central cross (Spadikon)",
+      "meaning": "Jesus Christ"
+    },
+    {
+      "id": "m2",
+      "symbol": "Twelve small crosses",
+      "meaning": "The twelve Apostles"
+    },
+    {
+      "id": "m3",
+      "symbol": "Five holes",
+      "meaning": "The wounds of Christ"
+    },
+    {
+      "id": "m4",
+      "symbol": "Circular shape",
+      "meaning": "Christ is eternal"
+    },
+    {
+      "id": "m5",
+      "symbol": "Trisagion band",
+      "meaning": "Holy God, Holy Mighty, Holy Immortal"
+    }
+  ],
+  "seo": {
+    "title": "Discover the Coptic Orbana | Coptic World Kids",
+    "description": "Explore the holy bread in 3D — the Spadikon, twelve crosses, five wounds, and Trisagion seal. Interactive Sunday School lesson with quiz.",
+    "ogImage": "/images/og-orbana.png"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Watch · Coptic World Kids",
+  "description": "Bible stories, Mark & Abouna Mark episodes, and Coptic songs for Sunday school children.",
+  "url": "https://kids.coptic-world.com.au/watch",
+  "isPartOf": { "@type": "WebSite", "name": "Coptic World Kids", "url": "https://kids.coptic-world.com.au/" }
+}

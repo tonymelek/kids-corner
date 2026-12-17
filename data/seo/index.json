@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Coptic World Kids",
+      "url": "https://kids.coptic-world.com.au/",
+      "description": "A safe, ad-free place for Sunday school children to watch Bible stories, colour, try quizzes and play gentle word games.",
+      "inLanguage": "en-AU"
+    },
+    {
+      "@type": "Organization",
+      "name": "Coptic World Kids",
+      "url": "https://kids.coptic-world.com.au/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Coptic World",
+        "url": "https://coptic-world.com.au/"
+      }
+    }
+  ]
+}
