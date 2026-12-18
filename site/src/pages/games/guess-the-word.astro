@@ -5,7 +5,7 @@ import '../../styles/games.css'
 
 <MainLayout
   title="Guess the Word"
-  description="Guess Bible names and Coptic words — six candles, gentle clues."
+  description="Guess Bible names from gentle clues — six candles, no timers."
   canonicalPath="/games/guess-the-word"
 >
   <div class="wrap">
@@ -15,18 +15,41 @@ import '../../styles/games.css'
     </header>
 
     <div class="guess-sky" id="guess-game">
-      <div class="mode-tabs">
-        <button type="button" class="btn btn-ghost btn-sm btn-active" data-mode="bible">Bible names</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-mode="coptic">Coptic words</button>
-      </div>
       <div class="candle-row" data-candles aria-hidden="true"></div>
       <p data-clue></p>
       <p class="guess-word" data-word aria-live="polite"></p>
       <p data-status></p>
-      <p class="muted" data-reveal hidden></p>
       <div class="game-keyboard" data-keyboard></div>
     </div>
   </div>
+
+  <dialog id="guess-result-dialog" class="guess-win-dialog" aria-labelledby="guess-result-title">
+    <div class="guess-win-backdrop" data-guess-result-backdrop>
+      <div class="guess-win-panel card" data-guess-result-panel>
+        <div class="guess-win-header">
+          <button
+            type="button"
+            class="guess-win-close btn btn-ghost btn-sm"
+            data-guess-result-close
+            aria-label="Close"
+            >✕</button>
+        </div>
+        <div class="guess-win-body">
+          <div class="guess-win-cover">
+            <img data-guess-result-image src="" alt="" width="400" height="400" loading="lazy" decoding="async" />
+          </div>
+          <div class="guess-win-details">
+            <p class="guess-result-badge badge" data-guess-result-badge></p>
+            <h2 id="guess-result-title" data-guess-result-title></h2>
+            <p class="guess-result-answer" data-guess-result-answer hidden></p>
+            <p class="muted" data-guess-result-clue></p>
+            <p data-guess-result-about></p>
+            <button type="button" class="btn btn-palm" data-guess-result-next>Play another word</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <script src="../../scripts/guess-the-word.ts"></script>
 </MainLayout>

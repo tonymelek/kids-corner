@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-hidden="true">
+  <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5bb5e8"/><stop offset="100%" stop-color="#1d63c2"/></linearGradient></defs>
+  <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+
+    <path d="M60 280h280v40H60z" fill="#8B6914"/>
+    <path d="M100 200h200v80H100z" fill="#6d4c2a" rx="8"/>
+    <path d="M120 160h160v50H120z" fill="#8B6914"/>
+    <rect x="170" y="130" width="60" height="30" fill="#fff" opacity=".9"/>
+    <path d="M80 240 Q200 190 320 240" fill="none" stroke="#2FB39A" stroke-width="8"/>
+    <circle cx="300" cy="90" r="28" fill="#FFC83D" opacity=".85"/>
+    <text x="200" y="340" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#fff" font-weight="700">Noah</text>
+  
+</svg>

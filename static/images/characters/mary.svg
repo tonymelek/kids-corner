@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-hidden="true">
+  <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4a6cf7"/><stop offset="100%" stop-color="#2a3d9e"/></linearGradient></defs>
+  <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+
+    <ellipse cx="200" cy="240" rx="80" ry="100" fill="#2a4a9e"/>
+    <ellipse cx="200" cy="200" rx="65" ry="75" fill="#f4d4a0"/>
+    <path d="M135 160 Q200 90 265 160 L240 280 Q200 250 160 280 Z" fill="#fff" opacity=".95"/>
+    <circle cx="200" cy="155" r="8" fill="#FFC83D"/>
+    <text x="200" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#fff" font-weight="700">Mary</text>
+  
+</svg>

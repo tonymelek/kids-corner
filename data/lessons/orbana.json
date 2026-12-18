@@ -67,8 +67,7 @@
       "title": "Fine wheat flour",
       "text": "We begin with good wheat flour — prepared with care for the holy offering (parishes use leavened, unsalted bread).",
       "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Wheat_flour.jpg",
-      "imageAlt": "A bowl of wheat flour",
-      "credit": "Wikimedia Commons — Wheat flour"
+      "imageAlt": "A bowl of wheat flour"
     },
     {
       "id": "make-knead",
@@ -76,17 +75,16 @@
       "title": "Knead with prayer",
       "text": "The dough is kneaded slowly and prayed over — work until it is smooth and ready to shape.",
       "image": "https://upload.wikimedia.org/wikipedia/commons/d/db/Kneading_bread_dough.jpg",
-      "imageAlt": "Hands kneading bread dough on a table",
-      "credit": "Wikimedia Commons — Kneading bread dough"
+      "imageAlt": "Hands kneading bread dough on a table"
     },
     {
       "id": "make-round",
       "type": "blend",
       "title": "Shape a round loaf",
       "text": "The dough is formed into a circle — the shape of the finished Orbana.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/23-prosphore.jpg",
-      "imageAlt": "Round loaves prepared for baking in a prosphora kitchen",
-      "credit": "Wikimedia Commons — Prosphora kitchen (23-prosphore)",
+      "image": "/images/orbana/slide-4-round-orbana.webp",
+      "thumbnail": "/images/orbana/slide-4-round-orbana-thumb.webp",
+      "imageAlt": "A round Coptic Orbana loaf with the holy seal on top",
       "focusKey": "circle"
     },
     {
@@ -94,9 +92,9 @@
       "type": "blend",
       "title": "Press the holy seal",
       "text": "A wooden stamp is pressed into the dough, leaving the sacred design — including the Lordly centre, the Spadikon.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Print_prosphora_%28Georgia%29_%281%29.jpg",
-      "imageAlt": "Pressing a prosphora seal into bread dough",
-      "credit": "Wikimedia Commons — Print prosphora (Georgia)",
+      "image": "/images/orbana/slide-stamp-orbana.webp",
+      "thumbnail": "/images/orbana/slide-stamp-orbana-thumb.webp",
+      "imageAlt": "Wooden Orbana stamp carved with the sacred cross and surrounding seal",
       "focusKey": "center"
     },
     {
@@ -109,9 +107,9 @@
       "type": "blend",
       "title": "Pierce five holes",
       "text": "Before baking, five holes are pierced in the loaf — a sign remembered in the seal and in the finished bread.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/22-prosphore.jpg",
-      "imageAlt": "Prepared prosphora loaves with seals before baking",
-      "credit": "Wikimedia Commons — Prosphora kitchen (22-prosphore)",
+      "image": "/images/orbana/slide-holes-orbana.webp",
+      "thumbnail": "/images/orbana/slide-holes-orbana-thumb.webp",
+      "imageAlt": "Hands piercing small holes in a sealed Orbana loaf before baking",
       "focusKey": "holes"
     },
     {
@@ -124,36 +122,34 @@
       "type": "making",
       "title": "Bake for the Liturgy",
       "text": "The bread is baked fresh and brought to church for the Divine Liturgy — Christ, the living Bread, gives Himself to us.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Prosphora1.jpg",
-      "imageAlt": "Baked round prosphora loaf with a stamped cross seal",
-      "credit": "Wikimedia Commons — Prosphora1",
+      "image": "/images/orbana/slide-bake-orbana.webp",
+      "thumbnail": "/images/orbana/slide-bake-orbana-thumb.webp",
+      "imageAlt": "Several baked Orbana loaves with holy seals, ready for church",
       "focusKey": "circle"
     },
     {
       "id": "revision",
       "type": "revision",
       "title": "Quick revision",
-      "text": "All the sacred parts on one Orbana. Tap a row to jump back to that moment in the lesson."
+      "text": "All the sacred parts on one Orbana. Tap a part below to lift and study it on the 3D model."
     },
     {
       "id": "practice",
       "type": "practice",
       "title": "Practice what you learned",
-      "text": "Try numbering the parts, answer a few questions, or play the match game — the 3D Orbana stays on screen."
+      "text": "Answer a few questions — the 3D Orbana stays on screen in full view."
     }
   ],
   "quizQuestions": [
     {
       "id": "q1",
-      "focusKey": "apostles",
-      "prompt": "How many small crosses surround the central Spadikon?",
-      "choices": ["8", "10", "12"],
-      "answerIndex": 2,
-      "explain": "Twelve crosses represent the twelve Apostles."
+      "prompt": "Who do the twelve small crosses around the Spadikon represent?",
+      "choices": ["The twelve Apostles", "The twelve tribes of Israel", "Twelve angels"],
+      "answerIndex": 0,
+      "explain": "Each small cross stands for one of the twelve Apostles who spread the Gospel."
     },
     {
       "id": "q2",
-      "focusKey": "center",
       "prompt": "What does the central Spadikon represent?",
       "choices": ["The angels", "Our Lord Jesus Christ", "The priest"],
       "answerIndex": 1,
@@ -161,7 +157,6 @@
     },
     {
       "id": "q3",
-      "focusKey": "circle",
       "prompt": "Which geometric shape is the Orbana?",
       "choices": ["A square", "A circle", "A triangle"],
       "answerIndex": 1,
@@ -169,7 +164,6 @@
     },
     {
       "id": "q4",
-      "focusKey": "holes",
       "prompt": "What do the five holes remind us of?",
       "choices": ["The five loaves", "The five books of Moses", "The wounds of Christ"],
       "answerIndex": 2,
@@ -177,7 +171,6 @@
     },
     {
       "id": "q5",
-      "focusKey": "inscription",
       "prompt": "What hymn is linked to the inscription around the seal?",
       "choices": ["The Trisagion", "The Lord's Prayer", "Psalm 150"],
       "answerIndex": 0,

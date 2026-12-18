@@ -27,8 +27,8 @@ export type JourneySlide =
       title: string
       text: string
       image: string
+      thumbnail?: string
       imageAlt: string
-      credit: string
       focusKey?: PartKey
     }
   | {
@@ -37,8 +37,8 @@ export type JourneySlide =
       title: string
       text: string
       image: string
+      thumbnail?: string
       imageAlt: string
-      credit: string
       focusKey: PartKey
     }
   | {

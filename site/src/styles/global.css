@@ -710,17 +710,6 @@ button:focus-visible {
   scroll-snap-align: start;
 }
 
-.thumb-placeholder {
-  aspect-ratio: 16/9;
-  border-radius: var(--r-md);
-  background: linear-gradient(135deg, var(--surface-2), var(--line));
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  color: var(--muted);
-  border: 3px solid var(--line);
-}
-
 .watch-thumb-link {
   position: relative;
   display: block;

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-hidden="true">
+  <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF6F91"/><stop offset="100%" stop-color="#c43d62"/></linearGradient></defs>
+  <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+
+    <ellipse cx="200" cy="250" rx="85" ry="95" fill="#6A4BD1"/>
+    <ellipse cx="200" cy="200" rx="70" ry="80" fill="#f4d4a0"/>
+    <circle cx="200" cy="120" r="55" fill="#5c3317"/>
+    <circle cx="250" cy="100" r="22" fill="#FFC83D"/>
+    <circle cx="150" cy="105" r="18" fill="#FFC83D"/>
+    <text x="200" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#fff" font-weight="700">Esther</text>
+  
+</svg>

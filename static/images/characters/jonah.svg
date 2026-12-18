@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-hidden="true">
+  <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1d63c2"/><stop offset="100%" stop-color="#0e3d7a"/></linearGradient></defs>
+  <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+
+    <ellipse cx="200" cy="210" rx="140" ry="95" fill="#4a9fd4"/>
+    <ellipse cx="250" cy="190" rx="18" ry="12" fill="#fff"/>
+    <circle cx="258" cy="188" r="5" fill="#223"/>
+    <ellipse cx="200" cy="300" rx="55" ry="70" fill="#f4d4a0"/>
+    <text x="200" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#fff" font-weight="700">Jonah</text>
+  
+</svg>

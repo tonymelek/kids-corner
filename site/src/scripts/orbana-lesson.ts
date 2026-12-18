@@ -3,19 +3,15 @@ import {
   journey,
   partInfo,
   quizQuestions,
-  matchPairs,
   sacredFeatures,
   type JourneySlide,
   type PartKey,
 } from '../lib/orbana/content'
 
-type PracticeKind = 'numbers' | 'questions' | 'match'
-
 const root = document.getElementById('orbana-lesson')
 if (!root) throw new Error('Missing #orbana-lesson')
 
 let slideIndex = 0
-let practiceKind: PracticeKind = 'numbers'
 let api: OrbanaSceneApi | null = null
 const stage = root.querySelector<HTMLElement>('[data-orbana-stage]')
 const baking = root.querySelector<HTMLElement>('[data-baking]')
@@ -26,15 +22,6 @@ const progressLabel = root.querySelector<HTMLElement>('[data-progress-label]')
 const viewBtns = root.querySelectorAll<HTMLButtonElement>('[data-view-action]')
 
 const JOURNEY_LEN = journey.length
-
-function shuffle<T>(items: T[]): T[] {
-  const arr = [...items]
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[arr[i], arr[j]] = [arr[j], arr[i]]
-  }
-  return arr
-}
 
 function slideFocusKey(slide: JourneySlide): PartKey | null {
   if (slide.type === 'welcome' || slide.type === 'practice' || slide.type === 'revision')
@@ -50,6 +37,7 @@ function applySlideFocus(slide: JourneySlide) {
   if (key) api.focusKey(key)
   else if (
     slide.type === 'welcome' ||
+    slide.type === 'practice' ||
     slide.type === 'revision' ||
     (slide.type === 'making' && !slide.focusKey)
   ) {
@@ -82,11 +70,22 @@ function escapeHtml(s: string) {
     .replace(/"/g, '&quot;')
 }
 
-function renderMakingImage(slide: { image: string; imageAlt: string; credit: string }) {
+function renderMakingImage(slide: { image: string; thumbnail?: string; imageAlt: string }) {
+  const src = slide.thumbnail ?? slide.image
+  const srcset = slide.thumbnail
+    ? `${escapeHtml(slide.thumbnail)} 480w, ${escapeHtml(slide.image)} 960w`
+    : ''
   return `
     <figure class="making-figure">
-      <img src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.imageAlt)}" loading="lazy" decoding="async" width="640" height="480" />
-      <figcaption class="making-credit">${escapeHtml(slide.credit)}</figcaption>
+      <img
+        src="${escapeHtml(src)}"
+        ${srcset ? `srcset="${srcset}" sizes="(min-width: 768px) 320px, 100vw"` : ''}
+        alt="${escapeHtml(slide.imageAlt)}"
+        loading="lazy"
+        decoding="async"
+        width="640"
+        height="480"
+      />
     </figure>`
 }
 
@@ -144,7 +143,12 @@ function renderJourneySlide(slide: JourneySlide) {
   }
 
   if (slide.type === 'revision') {
-    const rows = sacredFeatures
+    const circle = sacredFeatures.find((f) => f.listOnly)
+    const parts = sacredFeatures.filter((f) => !f.listOnly)
+    const circleNote = circle
+      ? `<p class="revision-circle-note muted"><strong>${escapeHtml(circle.label)}</strong> — ${escapeHtml(partInfo[circle.key].hint)}</p>`
+      : ''
+    const rows = parts
       .map((f, i) => {
         const info = partInfo[f.key]
         return `<li>
@@ -163,7 +167,8 @@ function renderJourneySlide(slide: JourneySlide) {
         <p class="eyebrow gold">Revision · ${n} / ${JOURNEY_LEN}</p>
         <h2 class="slide-title">${escapeHtml(slide.title)}</h2>
         <p>${escapeHtml(slide.text)}</p>
-        <ol class="revision-list" aria-label="Sacred parts">${rows}</ol>
+        ${circleNote}
+        <ol class="revision-list" aria-label="Tap to highlight on the 3D Orbana">${rows}</ol>
       </article>`
   }
 
@@ -175,103 +180,31 @@ function renderJourneySlide(slide: JourneySlide) {
     </article>`
 }
 
-function buildNumberQuestions() {
-  return sacredFeatures.map((f, i) => {
-    const wrong = shuffle(sacredFeatures.filter((_, j) => j !== i))
-      .slice(0, 3)
-      .map((x) => x.label)
-    const choices = shuffle([f.label, ...wrong])
-    return {
-      partNumber: i + 1,
-      key: f.key,
-      prompt: `In our tour, what is part ${i + 1}?`,
-      choices,
-      answerIndex: choices.indexOf(f.label),
-      explain: partInfo[f.key].hint,
-    }
-  })
-}
-
-const numberQuestions = buildNumberQuestions()
-
 type QuizState = {
-  kind: 'numbers' | 'questions'
   index: number
   picked: number | null
   score: number
   finished: boolean
 }
 
-const MATCH_FOCUS: Record<string, PartKey> = {
-  m1: 'center',
-  m2: 'apostles',
-  m3: 'holes',
-  m4: 'circle',
-  m5: 'inscription',
-}
-
 let quizState: QuizState | null = null
-let matchSelected: string | null = null
-let matchMatched = new Set<string>()
-let matchMeanings = shuffle(matchPairs.map((p) => ({ id: p.id, text: p.meaning })))
-
-function quizFocusKey(
-  q: (typeof numberQuestions)[0] | (typeof quizQuestions)[0],
-  kind: PracticeKind,
-): PartKey | null {
-  if (kind === 'numbers' && 'key' in q) return q.key
-  if (kind === 'questions' && 'focusKey' in q && q.focusKey) return q.focusKey as PartKey
-  return null
-}
 
 function renderPractice(host: HTMLElement) {
-  host.innerHTML = `
-    <div class="practice-kind" role="tablist" aria-label="Practice type">
-      <button type="button" class="practice-kind-btn ${practiceKind === 'numbers' ? 'active' : ''}" data-practice="numbers">Number parts</button>
-      <button type="button" class="practice-kind-btn ${practiceKind === 'questions' ? 'active' : ''}" data-practice="questions">Quiz</button>
-      <button type="button" class="practice-kind-btn ${practiceKind === 'match' ? 'active' : ''}" data-practice="match">Match</button>
-    </div>
-    <div data-practice-body></div>`
-
-  host.querySelectorAll<HTMLButtonElement>('[data-practice]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      practiceKind = btn.dataset.practice as PracticeKind
-      quizState = null
-      if (practiceKind === 'match') {
-        matchSelected = null
-        matchMatched = new Set()
-        matchMeanings = shuffle(matchPairs.map((p) => ({ id: p.id, text: p.meaning })))
-      }
-      render()
-    })
-  })
-
-  const body = host.querySelector<HTMLElement>('[data-practice-body]')
-  if (!body) return
-
-  if (practiceKind === 'match') {
-    renderMatch(body)
-    return
-  }
-
-  if (!quizState || quizState.kind !== practiceKind) {
+  if (!quizState) {
     quizState = {
-      kind: practiceKind,
       index: 0,
       picked: null,
       score: 0,
       finished: false,
     }
   }
-  renderQuiz(body, quizState)
+  renderQuiz(host, quizState)
 }
 
 function renderQuiz(host: HTMLElement, state: QuizState) {
-  const pool = practiceKind === 'numbers' ? numberQuestions : quizQuestions
+  api?.resetView()
+  const pool = quizQuestions
   const q = pool[state.index]
-  const focusKey = !state.finished ? quizFocusKey(q, practiceKind) : null
-  if (focusKey) api?.focusKey(focusKey)
-  const lookAt = focusKey ? partInfo[focusKey].title : null
 
   if (state.finished) {
     host.innerHTML = `
@@ -282,7 +215,7 @@ function renderQuiz(host: HTMLElement, state: QuizState) {
         <button type="button" class="btn btn-sun btn-sm" data-retry-quiz>Try again</button>
       </div>`
     host.querySelector('[data-retry-quiz]')?.addEventListener('click', () => {
-      quizState = { kind: practiceKind, index: 0, picked: null, score: 0, finished: false }
+      quizState = { index: 0, picked: null, score: 0, finished: false }
       render()
     })
     return
@@ -301,8 +234,7 @@ function renderQuiz(host: HTMLElement, state: QuizState) {
 
   host.innerHTML = `
     <div class="quiz-panel">
-      <p class="eyebrow">${practiceKind === 'numbers' ? 'Number parts' : 'Quiz'} · ${state.index + 1} / ${pool.length}</p>
-      ${lookAt ? `<p class="quiz-look-at">On the loaf: <strong>${escapeHtml(lookAt)}</strong></p>` : ''}
+      <p class="eyebrow">Quiz · ${state.index + 1} / ${pool.length}</p>
       <h3 class="slide-title">${escapeHtml(q.prompt)}</h3>
       <div class="quiz-choices">${choices}</div>
       <div class="quiz-feedback" ${state.picked === null ? 'hidden' : ''}>
@@ -333,71 +265,17 @@ function renderQuiz(host: HTMLElement, state: QuizState) {
   })
 }
 
-function renderMatch(host: HTMLElement) {
-  const paint = () => {
-    const done = matchMatched.size === matchPairs.length
-    host.innerHTML = `
-      <div class="match-panel">
-        <p class="eyebrow">Match</p>
-        <h3 class="slide-title">Symbol → meaning</h3>
-        <p class="muted">Tap a symbol, then its meaning.</p>
-        <div class="match-grid match-grid-panel">
-          <div class="match-col">
-            <p class="match-col-title">Symbols</p>
-            ${matchPairs
-              .map(
-                (p) => `<button type="button" class="match-chip match-chip-compact ${matchMatched.has(p.id) ? 'matched' : ''} ${matchSelected === p.id ? 'selected' : ''}" data-symbol="${p.id}" ${matchMatched.has(p.id) ? 'disabled' : ''}>${escapeHtml(p.symbol)}</button>`,
-              )
-              .join('')}
-          </div>
-          <div class="match-col">
-            <p class="match-col-title">Meanings</p>
-            ${matchMeanings
-              .map(
-                (m) => `<button type="button" class="match-chip match-chip-compact ${matchMatched.has(m.id) ? 'matched' : ''}" data-meaning="${m.id}" ${matchMatched.has(m.id) ? 'disabled' : ''}>${escapeHtml(m.text)}</button>`,
-              )
-              .join('')}
-          </div>
-        </div>
-        ${done ? '<p class="match-win" role="status">Every symbol found its home!</p>' : ''}
-      </div>`
-
-    host.querySelectorAll<HTMLButtonElement>('[data-symbol]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.symbol!
-        if (matchMatched.has(id)) return
-        matchSelected = id
-        const key = MATCH_FOCUS[id]
-        if (key) api?.focusKey(key)
-        paint()
-      })
-    })
-
-    host.querySelectorAll<HTMLButtonElement>('[data-meaning]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.meaning!
-        if (!matchSelected || matchMatched.has(id)) return
-        if (matchSelected === id) {
-          matchMatched.add(id)
-          matchSelected = null
-        } else {
-          btn.classList.add('wrong')
-          window.setTimeout(() => btn.classList.remove('wrong'), 600)
-        }
-        paint()
-      })
+function wireRevisionButtons(container: ParentNode) {
+  const setRevisionActive = (key: PartKey | null) => {
+    container.querySelectorAll<HTMLElement>('[data-revision-key]').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.revisionKey === key)
     })
   }
-  paint()
-}
-
-function wireRevisionButtons(container: ParentNode) {
   container.querySelectorAll<HTMLButtonElement>('[data-revision-key]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.revisionKey as PartKey
-      slideIndex = journeyIndexForPart(key)
-      applySlideFocus(journey[slideIndex])
-      render()
+      api?.focusKey(key)
+      setRevisionActive(key)
     })
   })
 }

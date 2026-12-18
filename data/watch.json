@@ -7,14 +7,16 @@
         {
           "title": "The Sower",
           "ref": "Matthew 13:1–9",
-          "status": "placeholder",
-          "duration": "6 min"
+          "status": "ready",
+          "duration": "1:01",
+          "youtubeId": "G-dt1u6MyuE"
         },
         {
           "title": "The Good Samaritan",
           "ref": "Luke 10:25–37",
-          "status": "placeholder",
-          "duration": "7 min"
+          "status": "ready",
+          "duration": "3:35",
+          "youtubeId": "SeiHS8kn74k"
         },
         {
           "title": "Noah and the Ark",
@@ -32,13 +34,13 @@
         {
           "title": "Episode 1 — Mark, Habibi!",
           "status": "ready",
-          "duration": "5 min",
+          "duration": "0:58",
           "youtubeId": "-K6p_52pzBs"
         },
         {
           "title": "Episode 2 — Why Do We Kiss the Cross?",
           "status": "ready",
-          "duration": "5 min",
+          "duration": "1:35",
           "youtubeId": "hJlgREB5i_Y"
         },
         { "title": "Episode 3", "status": "soon" }

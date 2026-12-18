@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-hidden="true">
+  <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e8a84a"/><stop offset="100%" stop-color="#b86b12"/></linearGradient></defs>
+  <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+
+    <rect x="90" y="120" width="220" height="160" rx="20" fill="#5c4033"/>
+    <ellipse cx="140" cy="200" rx="25" ry="35" fill="#d4a574"/>
+    <ellipse cx="260" cy="200" rx="25" ry="35" fill="#d4a574"/>
+    <ellipse cx="200" cy="240" rx="50" ry="60" fill="#f4d4a0"/>
+    <path d="M160 140h80v30h-80z" fill="none" stroke="#FFC83D" stroke-width="4"/>
+    <text x="200" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#fff" font-weight="700">Daniel</text>
+  
+</svg>

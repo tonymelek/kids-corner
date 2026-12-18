@@ -34,6 +34,11 @@ function clueCells(clue: (typeof clues)[0]): string[] {
   return cells
 }
 
+function cluesAt(r: number, c: number) {
+  const key = cellKey(r, c)
+  return clues.filter((cl) => clueCells(cl).includes(key))
+}
+
 function renderClues() {
   if (!clueList) return
   clueList.innerHTML = ''
@@ -46,17 +51,67 @@ function renderClues() {
     btn.addEventListener('click', () => {
       activeClue = clue
       direction = clue.direction
-      render()
+      syncDirButton()
+      updateChrome()
+      focusCell(clue.row, clue.col)
     })
     clueList.append(btn)
   })
+}
+
+function syncDirButton() {
+  if (dirBtn) dirBtn.textContent = direction === 'across' ? 'Across' : 'Down'
+}
+
+function updateChrome() {
+  if (clueText) {
+    clueText.textContent = `${activeClue.number} ${activeClue.direction}: ${activeClue.text}`
+  }
+  clueList?.querySelectorAll('.cw-clue-btn').forEach((btn) => {
+    btn.classList.toggle(
+      'active',
+      btn.textContent?.startsWith(`${activeClue.number} ${activeClue.direction}:`) ?? false,
+    )
+  })
+  const activeCells = new Set(clueCells(activeClue))
+  gridEl?.querySelectorAll<HTMLElement>('.cw-cell:not(.block)').forEach((cell) => {
+    const r = cell.dataset.r
+    const c = cell.dataset.c
+    const on = r !== undefined && c !== undefined && activeCells.has(`${r},${c}`)
+    cell.classList.toggle('active', on)
+  })
+}
+
+function focusCell(r: number, c: number) {
+  const input = gridEl?.querySelector<HTMLInputElement>(
+    `.cw-cell[data-r="${r}"][data-c="${c}"] .cw-input`,
+  )
+  input?.focus()
+}
+
+function selectClueForCell(r: number, c: number) {
+  const hits = cluesAt(r, c)
+  if (!hits.length) return
+  const preferred = hits.find((cl) => cl.direction === direction) ?? hits[0]
+  activeClue = preferred
+  direction = preferred.direction
+  syncDirButton()
+  updateChrome()
+}
+
+function advanceInWord(r: number, c: number) {
+  const cells = clueCells(activeClue)
+  const idx = cells.indexOf(cellKey(r, c))
+  if (idx >= 0 && idx < cells.length - 1) {
+    const [nr, nc] = cells[idx + 1].split(',').map(Number)
+    focusCell(nr, nc)
+  }
 }
 
 function renderGrid() {
   if (!gridEl) return
   gridEl.style.setProperty('--cw-size', String(size))
   gridEl.innerHTML = ''
-  const activeCells = new Set(clueCells(activeClue))
 
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
@@ -71,7 +126,6 @@ function renderGrid() {
       cell.className = 'cw-cell'
       cell.dataset.r = String(r)
       cell.dataset.c = String(c)
-      if (activeCells.has(key)) cell.classList.add('active')
       const num = clues.find((cl) => cl.row === r && cl.col === c)?.number
       if (num) {
         const n = document.createElement('span')
@@ -85,19 +139,13 @@ function renderGrid() {
       input.className = 'cw-input'
       input.value = entries.get(key) ?? ''
       input.setAttribute('aria-label', `Row ${r + 1} column ${c + 1}`)
-      input.addEventListener('focus', () => {
-        const hit = clues.find((cl) => clueCells(cl).includes(key))
-        if (hit) {
-          activeClue = hit
-          direction = hit.direction
-          render()
-        }
-      })
+      input.addEventListener('focus', () => selectClueForCell(r, c))
       input.addEventListener('input', () => {
-        const v = input.value.toUpperCase().slice(-1)
+        const v = input.value.toUpperCase().replace(/[^A-Z]/g, '').slice(-1)
         input.value = v
         if (v) entries.set(key, v)
         else entries.delete(key)
+        if (v) advanceInWord(r, c)
       })
       input.addEventListener('keydown', (e) => {
         const dr = direction === 'across' ? [0, 1] : [1, 0]
@@ -111,6 +159,7 @@ function renderGrid() {
       gridEl.append(cell)
     }
   }
+  updateChrome()
 }
 
 function moveFocus(r: number, c: number, dr: number, dc: number) {
@@ -119,10 +168,7 @@ function moveFocus(r: number, c: number, dr: number, dc: number) {
   while (nr >= 0 && nc >= 0 && nr < size && nc < size) {
     const key = cellKey(nr, nc)
     if (!blocks.has(key)) {
-      const input = gridEl?.querySelector<HTMLInputElement>(
-        `.cw-cell[data-r="${nr}"][data-c="${nc}"] .cw-input`,
-      )
-      input?.focus()
+      focusCell(nr, nc)
       return
     }
     nr += dr
@@ -147,27 +193,36 @@ function hint() {
   const key = idx >= 0 ? cells[idx] : cells[0]
   const letter = activeClue.answer[idx >= 0 ? idx : 0]
   entries.set(key, letter)
-  render()
+  const [r, c] = key.split(',').map(Number)
+  const input = gridEl?.querySelector<HTMLInputElement>(
+    `.cw-cell[data-r="${r}"][data-c="${c}"] .cw-input`,
+  )
+  if (input) input.value = letter
+  focusCell(r, c)
 }
 
 function reset() {
   entries.clear()
-  render()
+  const status = root.querySelector<HTMLElement>('[data-cw-status]')
+  if (status) status.textContent = ''
+  renderGrid()
 }
 
 dirBtn?.addEventListener('click', () => {
   direction = direction === 'across' ? 'down' : 'across'
-  if (dirBtn) dirBtn.textContent = direction === 'across' ? 'Across' : 'Down'
+  syncDirButton()
+  const hits = cluesAt(activeClue.row, activeClue.col)
+  const alt = hits.find((cl) => cl.direction === direction)
+  if (alt) {
+    activeClue = alt
+    updateChrome()
+  }
 })
 
 root.querySelector('[data-check]')?.addEventListener('click', checkAnswers)
 root.querySelector('[data-hint]')?.addEventListener('click', hint)
 root.querySelector('[data-reset]')?.addEventListener('click', reset)
 
-function render() {
-  if (clueText) clueText.textContent = `${activeClue.number} ${activeClue.direction}: ${activeClue.text}`
-  renderClues()
-  renderGrid()
-}
-
-render()
+renderClues()
+renderGrid()
+syncDirButton()

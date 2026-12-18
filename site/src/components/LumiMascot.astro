@@ -17,8 +17,8 @@ const alt =
 <figure class={`site-character site-character--${size} ${className}`}>
   <img
     src="/images/site-character.png"
-    width="512"
-    height="512"
+    width="684"
+    height="852"
     alt={alt}
     loading={size === 'hero' ? 'eager' : 'lazy'}
     decoding="async"
@@ -37,20 +37,15 @@ const alt =
     width: 100%;
     height: auto;
     object-fit: contain;
-    filter: drop-shadow(0 12px 28px rgba(34, 48, 74, 0.22));
   }
 
   .site-character--hero {
     width: min(300px, 88vw);
-    padding: 8px 12px 0;
-    border-radius: var(--r-xl);
-    background: radial-gradient(ellipse at 50% 85%, #4a3822 0%, #1a120a 58%, transparent 72%);
+    padding: 0;
   }
 
   .site-character--inline {
     width: 160px;
     flex-shrink: 0;
-    background: radial-gradient(ellipse at 50% 90%, #3d2e1a 0%, transparent 65%);
-    border-radius: var(--r-lg);
   }
 </style>

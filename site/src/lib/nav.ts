@@ -24,13 +24,6 @@ export const primaryNav: NavItem[] = [
     dotColor: 'var(--sun)',
   },
   {
-    href: '/quiz',
-    label: 'Quiz',
-    mobileLabel: 'Quiz',
-    icon: '❓',
-    dotColor: 'var(--grape)',
-  },
-  {
     href: '/games',
     label: 'Games',
     mobileLabel: 'Games',
