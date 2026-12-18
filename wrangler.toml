@@ -1,4 +1,8 @@
-# Cloudflare Pages — static output from root `pnpm build` (Astro → ../public)
+# Static site (Workers static assets). Build: root `pnpm build` → ./public
+# In a pnpm workspace, bare `wrangler deploy` auto-detection fails — use:
+#   npx wrangler deploy -c wrangler.toml
 name = "kids-corner"
 compatibility_date = "2024-12-01"
-pages_build_output_dir = "public"
+
+[assets]
+directory = "./public"
