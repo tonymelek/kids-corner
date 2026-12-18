@@ -2,6 +2,7 @@
 import MainLayout from '../../layouts/MainLayout.astro'
 import lessonsIndex from '@data/lessons/index.json'
 import orbana from '@data/lessons/orbana.json'
+import seoJsonLd from '@data/seo/lessons-orbana.json'
 import '../../styles/orbana.css'
 
 export function getStaticPaths() {
@@ -16,23 +17,14 @@ if (slug !== 'orbana') {
 }
 
 const seo = orbana.seo
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LearningResource',
-  name: 'Discover the Coptic Orbana',
-  description: seo.description,
-  url: 'https://kids.coptic-world.com.au/lessons/orbana',
-  educationalLevel: 'Sunday school',
-  learningResourceType: 'Interactive 3D lesson',
-  inLanguage: 'en-AU',
-}
 ---
 
 <MainLayout
   title={seo.title.replace(' | Coptic World Kids', '')}
   description={seo.description}
   canonicalPath="/lessons/orbana"
-  jsonLd={jsonLd}
+  ogImage={seo.ogImage}
+  jsonLd={seoJsonLd}
 >
   <div class="wrap" id="orbana-lesson">
     <header class="sanctuary-top">

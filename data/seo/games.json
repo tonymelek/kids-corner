@@ -3,5 +3,10 @@
   "@type": "CollectionPage",
   "name": "Games · Coptic World Kids",
   "description": "Guess the Word — Bible names game for Sunday school children.",
-  "url": "https://kids.coptic-world.com.au/games"
+  "url": "https://kids.coptic-world.com.au/games",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Coptic World Kids",
+    "url": "https://kids.coptic-world.com.au/"
+  }
 }

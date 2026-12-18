@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Guess the Word · Coptic World Kids",
+  "description": "Guess Bible names from gentle clues — a Sunday school word game with six candles.",
+  "url": "https://kids.coptic-world.com.au/games/guess-the-word",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Coptic World Kids",
+    "url": "https://kids.coptic-world.com.au/"
+  }
+}

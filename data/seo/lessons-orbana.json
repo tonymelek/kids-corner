@@ -1,0 +1,16 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Discover the Coptic Orbana",
+  "description": "Explore the holy bread in 3D — the Spadikon, twelve crosses, five wounds, and Trisagion seal. Interactive Sunday school lesson with quiz.",
+  "url": "https://kids.coptic-world.com.au/lessons/orbana",
+  "image": "https://kids.coptic-world.com.au/images/og-orbana.png",
+  "educationalLevel": "Sunday school",
+  "learningResourceType": "Interactive 3D lesson",
+  "inLanguage": "en-AU",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Coptic World Kids",
+    "url": "https://kids.coptic-world.com.au/"
+  }
+}

@@ -1,12 +1,14 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro'
 import lessonsIndex from '@data/lessons/index.json'
+import seo from '@data/seo/lessons.json'
 ---
 
 <MainLayout
   title="Lessons"
   description="Interactive Sunday school lessons including the Coptic Orbana in 3D."
   canonicalPath="/lessons"
+  jsonLd={seo}
 >
   <div class="wrap">
     <header class="page-head">

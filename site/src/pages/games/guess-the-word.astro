@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro'
+import seo from '@data/seo/guess-the-word.json'
 import '../../styles/games.css'
 ---
 
@@ -7,6 +8,7 @@ import '../../styles/games.css'
   title="Guess the Word"
   description="Guess Bible names from gentle clues — six candles, no timers."
   canonicalPath="/games/guess-the-word"
+  jsonLd={seo}
 >
   <div class="wrap">
     <header class="page-head">
