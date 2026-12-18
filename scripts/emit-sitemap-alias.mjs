@@ -13,12 +13,12 @@ const chunkFiles = fs
   .map((e) => e.name)
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
 
-if (chunkFiles.length === 1) {
-  fs.copyFileSync(path.join(publicDir, chunkFiles[0]), aliasPath)
-  console.log(`emit-sitemap-alias: wrote public/sitemap.xml from ${chunkFiles[0]}`)
-} else if (fs.existsSync(indexPath)) {
+if (fs.existsSync(indexPath)) {
   fs.copyFileSync(indexPath, aliasPath)
   console.log('emit-sitemap-alias: wrote public/sitemap.xml from sitemap-index.xml')
+} else if (chunkFiles.length >= 1) {
+  fs.copyFileSync(path.join(publicDir, chunkFiles[0]), aliasPath)
+  console.log(`emit-sitemap-alias: wrote public/sitemap.xml from ${chunkFiles[0]}`)
 } else {
   console.warn('emit-sitemap-alias: no sitemap output found (run build first)')
   process.exit(0)
