@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" fill="none">
+  <!-- Open Book (Back Right) -->
+  <g transform="translate(86, 30) rotate(8)">
+    <!-- Book Cover -->
+    <path d="M8 14 Q36 2 60 16 Q84 2 112 14 L108 98 Q82 88 60 100 Q38 88 12 98 Z" fill="#C97B42" stroke="#22304A" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Left Page -->
+    <path d="M12 18 Q36 7 58 20 L58 92 Q36 82 14 91 Z" fill="#FFF9EE" stroke="#22304A" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Right Page -->
+    <path d="M106 18 Q82 7 60 20 L60 92 Q82 82 104 91 Z" fill="#FFF3D9" stroke="#22304A" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Spine Line -->
+    <line x1="59" y1="20" x2="59" y2="92" stroke="#22304A" stroke-width="3"/>
+    <!-- Text Lines Left -->
+    <line x1="22" y1="34" x2="49" y2="32" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="22" y1="45" x2="49" y2="43" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="22" y1="56" x2="49" y2="54" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="22" y1="67" x2="43" y2="66" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Text Lines Right -->
+    <line x1="69" y1="32" x2="96" y2="34" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="69" y1="43" x2="96" y2="45" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="69" y1="54" x2="96" y2="56" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="69" y1="65" x2="90" y2="66" stroke="#A68B6B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Bookmark Ribbon -->
+    <path d="M55 92 L55 112 L59 107 L63 112 L63 92 Z" fill="#E85D75" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Coptic Orbana Bread (Front Left) -->
+  <g transform="translate(18, 60)">
+    <!-- Bread Crust Shadow -->
+    <circle cx="56" cy="60" r="50" fill="#B87A3D" stroke="#22304A" stroke-width="5"/>
+    <!-- Bread Top -->
+    <circle cx="56" cy="54" r="46" fill="#E8B87D" stroke="#9C632D" stroke-width="2.5"/>
+    <!-- Inner Ring Seal -->
+    <circle cx="56" cy="54" r="34" fill="none" stroke="#9C632D" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <!-- Center Isbadikon Cross -->
+    <rect x="46" y="34" width="20" height="40" rx="4" fill="#F2CB96" stroke="#9C632D" stroke-width="2.5"/>
+    <rect x="36" y="44" width="40" height="20" rx="4" fill="#F2CB96" stroke="#9C632D" stroke-width="2.5"/>
+    <rect x="47.5" y="45.5" width="17" height="17" fill="#F2CB96"/>
+    <!-- Small Crosses inside quadrants -->
+    <g stroke="#8A5220" stroke-width="2" stroke-linecap="round">
+      <!-- Top -->
+      <line x1="56" y1="38" x2="56" y2="44"/><line x1="53" y1="41" x2="59" y2="41"/>
+      <!-- Bottom -->
+      <line x1="56" y1="64" x2="56" y2="70"/><line x1="53" y1="67" x2="59" y2="67"/>
+      <!-- Left -->
+      <line x1="42" y1="51" x2="42" y2="57"/><line x1="39" y1="54" x2="45" y2="54"/>
+      <!-- Right -->
+      <line x1="70" y1="51" x2="70" y2="57"/><line x1="67" y1="54" x2="73" y2="54"/>
+      <!-- Center -->
+      <line x1="56" y1="50" x2="56" y2="58"/><line x1="52" y1="54" x2="60" y2="54"/>
+    </g>
+    <!-- 5 Pierced Dots (Five Wounds) -->
+    <circle cx="38" cy="36" r="2.6" fill="#7D4618"/>
+    <circle cx="74" cy="36" r="2.6" fill="#7D4618"/>
+    <circle cx="38" cy="72" r="2.6" fill="#7D4618"/>
+    <circle cx="74" cy="72" r="2.6" fill="#7D4618"/>
+  </g>
+</svg>

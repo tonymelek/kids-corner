@@ -127,14 +127,6 @@
   margin-top: 20px;
 }
 
-.watch-card h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.watch-card h3 a:hover {
-  color: var(--nile-deep);
-}
 
 .watch-fantasy-play-icon {
   display: block;
@@ -173,7 +165,42 @@
   border: 0;
 }
 
-.watch-card h3 {
+.watch-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
   margin: 14px 0 6px;
   font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.watch-card-title a {
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.watch-card-title a:hover {
+  color: var(--nile-deep);
+}
+
+.watch-duration {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.watch-card-ref {
+  margin: 0;
 }

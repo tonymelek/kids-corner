@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" fill="none">
+  <!-- Soft Glow Behind Star -->
+  <circle cx="84" cy="98" r="54" fill="#FFE89E" opacity="0.35"/>
+  <!-- Sparkles -->
+  <path d="M36 42 L40 52 L50 56 L40 60 L36 70 L32 60 L22 56 L32 52 Z" fill="#FFF3B0"/>
+  <path d="M110 34 L112.5 40.5 L119 43 L112.5 45.5 L110 52 L107.5 45.5 L101 43 L107.5 40.5 Z" fill="#FFF3B0"/>
+  <circle cx="152" cy="128" r="4.5" fill="#FFF3B0"/>
+  <circle cx="30" cy="124" r="3.5" fill="#FFD866"/>
+  <circle cx="118" cy="144" r="3" fill="#FFF3B0"/>
+  <!-- Main Golden Star -->
+  <path d="M84 44 L98 76 L133 79 L106 102 L114 136 L84 118 L54 136 L62 102 L35 79 L70 76 Z" fill="#FFD84D" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Star Inner Highlight -->
+  <path d="M84 56 L92 75 L109 77 L93 84 L84 95 L75 84 L62 78 L77 75 Z" fill="#FFF3A3" opacity="0.8"/>
+  <!-- Question Mark (Right Side) -->
+  <g transform="translate(122, 34) rotate(12)">
+    <path d="M6 26 C6 10, 44 10, 44 26 C44 38, 28 42, 26 52 L26 56" fill="none" stroke="#22304A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6 26 C6 10, 44 10, 44 26 C44 38, 28 42, 26 52 L26 56" fill="none" stroke="#9B7DF7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="76" r="9" fill="#9B7DF7" stroke="#22304A" stroke-width="4.5"/>
+  </g>
+</svg>

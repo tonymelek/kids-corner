@@ -4,7 +4,13 @@ import SectionTile from "../components/SectionTile.astro";
 import LumiMascot from "../components/LumiMascot.astro";
 import CopticLetterOfDay from "../components/CopticLetterOfDay.astro";
 import lessonsIndex from "@data/lessons/index.json";
+import watch from "@data/watch.json";
 import seo from "@data/seo/index.json";
+
+const readyVideoCount = watch.rows
+  .flatMap((row) => row.items)
+  .filter((item) => "youtubeId" in item && item.youtubeId).length;
+const lessonCount = lessonsIndex.lessons.length;
 ---
 
 <MainLayout
@@ -51,27 +57,30 @@ import seo from "@data/seo/index.json";
 
   <section class="section wrap">
     <h2>What would you like to do?</h2>
-    <p class="muted">Watch · Lessons · Play</p>
+    <p class="muted">Pick a space to start exploring — made for Sunday school and home.</p>
     <div class="tile-grid tile-grid-home">
       <SectionTile
         href="/watch"
         title="Watch"
         blurb="Bible stories and Mark &amp; Abouna Mark."
-        cta="Open Watch"
+        cta="Watch now"
+        badge={`${readyVideoCount} videos`}
         variant="watch"
       />
       <SectionTile
         href="/lessons"
         title="Lessons"
         blurb="Interactive Sunday school — starting with the Orbana in 3D."
-        cta="Browse lessons"
+        cta="Start lesson"
+        badge={lessonCount === 1 ? "3D lesson" : `${lessonCount} lessons`}
         variant="read"
       />
       <SectionTile
         href="/games"
         title="Games"
         blurb="Guess the Word — Bible names in English."
-        cta="Play"
+        cta="Play now"
+        badge="Word game"
         variant="games"
       />
     </div>

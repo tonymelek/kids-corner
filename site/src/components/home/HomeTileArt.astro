@@ -1,0 +1,27 @@
+---
+/** Home section tile illustrations (`static/images/home/*.svg`). Quiz kept for when the home tile returns. */
+interface Props {
+  variant: 'watch' | 'lessons' | 'games' | 'quiz'
+}
+
+const { variant } = Astro.props
+
+const src: Record<Props['variant'], string> = {
+  watch: '/images/home/Watch.svg',
+  lessons: '/images/home/Lessons.svg',
+  games: '/images/home/Games.svg',
+  quiz: '/images/home/Quiz.svg',
+}
+---
+
+<div class="tile-art" aria-hidden="true">
+  <img
+    class="tile-art-img"
+    src={src[variant]}
+    alt=""
+    width={220}
+    height={180}
+    loading="lazy"
+    decoding="async"
+  />
+</div>

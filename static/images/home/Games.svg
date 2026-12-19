@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 180" fill="none">
+  <!-- Soft Glows Behind Flames -->
+  <circle cx="68" cy="48" r="18" fill="#FFF3B0" opacity="0.4"/>
+  <circle cx="105" cy="34" r="22" fill="#FFF3B0" opacity="0.45"/>
+  <circle cx="142" cy="52" r="18" fill="#FFF3B0" opacity="0.4"/>
+
+  <!-- Left Candle (Yellow) -->
+  <g>
+    <path d="M68 32 C61 44, 60 54, 68 57 C76 54, 75 44, 68 32 Z" fill="#FF9F1C" stroke="#22304A" stroke-width="3"/>
+    <path d="M68 42 C65 48, 65 52, 68 54 C71 52, 71 48, 68 42 Z" fill="#FFF3B0"/>
+    <line x1="68" y1="57" x2="68" y2="65" stroke="#22304A" stroke-width="3" stroke-linecap="round"/>
+    <rect x="54" y="65" width="28" height="62" rx="6" fill="#FFD866" stroke="#22304A" stroke-width="4.5"/>
+    <path d="M54 74 C60 80, 64 74, 70 80 C76 85, 78 76, 82 74" fill="#FFF5C2" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Candle (Pink) -->
+  <g>
+    <path d="M142 36 C135 48, 134 58, 142 61 C150 58, 149 48, 142 36 Z" fill="#FF9F1C" stroke="#22304A" stroke-width="3"/>
+    <path d="M142 46 C139 52, 139 56, 142 58 C145 56, 145 52, 142 46 Z" fill="#FFF3B0"/>
+    <line x1="142" y1="61" x2="142" y2="69" stroke="#22304A" stroke-width="3" stroke-linecap="round"/>
+    <rect x="128" y="69" width="28" height="58" rx="6" fill="#FF8FA3" stroke="#22304A" stroke-width="4.5"/>
+    <path d="M128 78 C134 84, 138 78, 144 84 C150 88, 152 80, 156 78" fill="#FFD1DC" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Center Candle (Blue, tallest) -->
+  <g>
+    <path d="M105 16 C97 30, 96 42, 105 46 C114 42, 113 30, 105 16 Z" fill="#FF9F1C" stroke="#22304A" stroke-width="3.2"/>
+    <path d="M105 28 C101 35, 101 40, 105 42 C109 40, 109 35, 105 28 Z" fill="#FFF3B0"/>
+    <line x1="105" y1="46" x2="105" y2="54" stroke="#22304A" stroke-width="3" stroke-linecap="round"/>
+    <rect x="90" y="54" width="30" height="74" rx="6" fill="#59A5F5" stroke="#22304A" stroke-width="4.5"/>
+    <path d="M90 64 C96 71, 101 64, 107 72 C113 77, 116 68, 120 64" fill="#B8DCFF" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Letter Tile A -->
+  <g transform="translate(26, 114) rotate(-8)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#FFF9EE" stroke="#22304A" stroke-width="4.5"/>
+    <rect x="2" y="34" width="40" height="8" rx="4" fill="#E8DCC8"/>
+    <text x="22" y="30" text-anchor="middle" font-family="Fredoka, Nunito, Arial, sans-serif" font-weight="800" font-size="25" fill="#E85D75">A</text>
+  </g>
+
+  <!-- Letter Tile B -->
+  <g transform="translate(83, 120)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#FFF9EE" stroke="#22304A" stroke-width="4.5"/>
+    <rect x="2" y="34" width="40" height="8" rx="4" fill="#E8DCC8"/>
+    <text x="22" y="30" text-anchor="middle" font-family="Fredoka, Nunito, Arial, sans-serif" font-weight="800" font-size="25" fill="#3B82F6">B</text>
+  </g>
+
+  <!-- Letter Tile C -->
+  <g transform="translate(140, 110) rotate(8)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#FFF9EE" stroke="#22304A" stroke-width="4.5"/>
+    <rect x="2" y="34" width="40" height="8" rx="4" fill="#E8DCC8"/>
+    <text x="22" y="30" text-anchor="middle" font-family="Fredoka, Nunito, Arial, sans-serif" font-weight="800" font-size="25" fill="#10B981">C</text>
+  </g>
+</svg>

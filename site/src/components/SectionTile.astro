@@ -1,21 +1,35 @@
 ---
-import CopticCross from './CopticCross.astro'
+import HomeTileArt from './home/HomeTileArt.astro'
 
 interface Props {
   href: string
   title: string
   blurb: string
   cta: string
-  variant: 'watch' | 'read' | 'quiz' | 'games'
+  variant: 'watch' | 'read' | 'games' | 'quiz'
+  badge?: string
 }
 
-const { href, title, blurb, cta, variant } = Astro.props
-const cls = `section-tile tile-${variant}`
+const { href, title, blurb, cta, variant, badge } = Astro.props
+const tileClass = variant === 'read' ? 'read' : variant
+const icon =
+  variant === 'read'
+    ? 'lessons'
+    : variant === 'quiz'
+      ? 'quiz'
+      : variant === 'games'
+        ? 'games'
+        : 'watch'
+const cls = `section-tile tile-${tileClass}`
 ---
 
 <a class={cls} href={href}>
+  {badge && <span class="tile-badge">{badge}</span>}
   <h3>{title}</h3>
-  <p>{blurb}</p>
-  <span><strong>{cta}</strong></span>
-  <CopticCross class="tile-cross" width={72} height={72} />
+  <p class="tile-blurb">{blurb}</p>
+  <span class="tile-cta">
+    <strong>{cta}</strong>
+    <span aria-hidden="true">→</span>
+  </span>
+  <HomeTileArt variant={icon} />
 </a>
