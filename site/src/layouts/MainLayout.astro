@@ -33,6 +33,13 @@ const ogUrl = canonical
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    <link
+      rel="preload"
+      href="/fonts/coptic.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="shortcut icon" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -48,7 +55,7 @@ const ogUrl = canonical
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Noto+Sans+Coptic&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <script is:inline>

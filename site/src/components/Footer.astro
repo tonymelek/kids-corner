@@ -7,16 +7,25 @@ import Logo from './Logo.astro'
     <div>
       <Logo />
       <p class="muted" style="max-width: 28rem; margin-top: 10px">
-        A safe, ad-free place to watch, play and grow in faith.
+        Coptic World Kids — Bringing timeless Orthodox heritage to life for the next generation.
       </p>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-      <a class="parent-badge" href="https://coptic-world.com.au" rel="noopener noreferrer">
-        <span aria-hidden="true">✦</span> From Coptic World
-      </a>
-      <a class="btn btn-ghost btn-sm" href="https://coptic-world.com.au" rel="noopener noreferrer"
-        >For parents &amp; teachers</a
-      >
-    </div>
+    <nav aria-label="Site">
+      <ul class="footer-links">
+        <li><a href="/about">About</a></li>
+        <li><a href="/about#support">Support</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="footer-coptic-world" href="https://coptic-world.com.au" rel="noopener noreferrer">
+      <img
+        src="/images/coptic-world-logo.svg"
+        width="52"
+        height="52"
+        alt=""
+        decoding="async"
+      />
+      <span>Visit coptic-world.com.au</span>
+    </a>
   </div>
 </footer>

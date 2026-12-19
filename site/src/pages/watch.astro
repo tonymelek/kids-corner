@@ -1,7 +1,9 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro'
+import WatchVideoPlayer from '../components/WatchVideoPlayer.astro'
 import watch from '@data/watch.json'
 import seo from '@data/seo/watch.json'
+import '../styles/watch.css'
 
 const watchRows = watch.rows
   .map((row) => ({
@@ -49,43 +51,25 @@ const watchFilters = watch.filters.filter(
         watchRows.map((row) => (
           <section class="watch-row" data-row-title={row.title}>
             <h2>{row.title}</h2>
-            <div class="scroll-row">
+            <div class="watch-grid">
               {row.items.map((item) => {
                 const youtubeId = item.youtubeId
-                const watchHref = `https://www.youtube.com/watch?v=${youtubeId}`
+                const pageHref = `/watch/${youtubeId}`
                 return (
-                  <article class="card watch-card" style="min-width: 220px">
-                    <a
-                      class="watch-thumb-link"
-                      href={watchHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <img
-                        class="watch-thumb"
-                        src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        width={480}
-                        height={360}
-                      />
-                      <span class="watch-play" aria-hidden="true">
-                        ▶ Watch
-                      </span>
-                    </a>
+                  <article class="card watch-card">
+                    <WatchVideoPlayer
+                      youtubeId={youtubeId}
+                      title={item.title}
+                      mode="poster"
+                      href={pageHref}
+                    />
                     <h3>
-                      <a href={watchHref} target="_blank" rel="noopener noreferrer">
-                        {item.title}
-                      </a>
+                      <a href={pageHref}>{item.title}</a>
                     </h3>
                     {'ref' in item && item.ref && <p class="muted">{item.ref}</p>}
                     {'duration' in item && item.duration && (
                       <p class="badge">{item.duration}</p>
                     )}
-                    <a class="btn btn-blue btn-sm" href={watchHref} target="_blank" rel="noopener noreferrer">
-                      Watch on YouTube
-                    </a>
                   </article>
                 )
               })}
@@ -114,6 +98,18 @@ const watchFilters = watch.filters.filter(
           (f === 'Mark & Abouna Mark' && title?.includes('Mark'))
         row.toggleAttribute('hidden', !show)
       })
+    })
+
+    document.querySelectorAll<HTMLImageElement>('.watch-poster').forEach((img) => {
+      const fallback = img.dataset.fallback
+      if (!fallback) return
+      img.addEventListener(
+        'error',
+        () => {
+          if (img.src !== fallback) img.src = fallback
+        },
+        { once: true },
+      )
     })
   </script>
 </MainLayout>

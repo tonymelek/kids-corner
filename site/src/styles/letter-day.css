@@ -1,0 +1,455 @@
+.letter-day-panel {
+  position: relative;
+  margin-top: 16px;
+  padding: 22px 20px 24px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    var(--surface) 0%,
+    var(--surface-2) 50%,
+    color-mix(in srgb, var(--sun-soft) 35%, var(--surface)) 100%
+  );
+  border-color: color-mix(in srgb, var(--sun) 40%, var(--line));
+}
+
+.letter-day-watermark {
+  position: absolute;
+  right: -0.15em;
+  bottom: -0.2em;
+  font-family: var(--font-coptic);
+  font-size: clamp(8rem, 28vw, 14rem);
+  line-height: 1;
+  color: color-mix(in srgb, var(--ink) 4%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.letter-day-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .letter-day-grid {
+    grid-template-columns: minmax(200px, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .letter-day-panel {
+    padding: 28px 32px 32px;
+  }
+}
+
+.letter-day-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.letter-day-glow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: var(--r-lg);
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--sun-soft) 55%, transparent) 0%,
+    color-mix(in srgb, var(--sun-soft) 18%, transparent) 45%,
+    transparent 72%
+  );
+}
+
+.letter-day-glyph-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 3px solid color-mix(in srgb, var(--sun) 45%, var(--line));
+  box-shadow: var(--shadow-press), inset 0 2px 12px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.letter-day-glyph-main {
+  margin: 0;
+  font-family: var(--font-coptic);
+  font-size: clamp(4.5rem, 16vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  text-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.letter-day-sound-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border-radius: var(--r-sm);
+  border: 3px solid var(--line);
+  background: var(--surface-2);
+  color: var(--nile-deep);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.letter-day-sound-btn:hover {
+  background: color-mix(in srgb, var(--sun-soft) 50%, var(--surface));
+  border-color: color-mix(in srgb, var(--sun) 50%, var(--line));
+}
+
+.letter-day-sound-btn:active {
+  transform: scale(0.96);
+}
+
+.letter-day-sound-btn--corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.letter-day-sound-btn--compact {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.letter-day-sound-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.letter-day-lower-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 3px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.letter-day-lower-badge .coptic {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--mango);
+}
+
+.letter-day-pad-toggle {
+  width: min(100%, 260px);
+  margin-top: 14px;
+}
+
+.letter-day-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.letter-day-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.letter-day-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 3px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.letter-day-sound-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 16px;
+  font-size: 1.05rem;
+}
+
+.letter-day-sound-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 3px solid var(--line);
+  background: var(--surface);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.letter-day-sound-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.letter-day-sound-hint strong {
+  color: var(--mango);
+}
+
+.letter-day-divider {
+  height: 3px;
+  margin: 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sun) 35%, transparent),
+    var(--line),
+    transparent
+  );
+}
+
+.letter-day-examples-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--mango) 85%, var(--ink));
+}
+
+.letter-day-example-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.letter-day-example-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 3px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+}
+
+.letter-day-example-item:hover {
+  border-color: color-mix(in srgb, var(--sun) 35%, var(--line));
+}
+
+.letter-day-example-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em 0.5em;
+  min-width: 0;
+}
+
+.letter-day-example-word {
+  font-family: var(--font-coptic);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.letter-day-example-translit {
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.letter-day-word-mark {
+  font-weight: 800;
+  color: var(--mango);
+}
+
+.letter-day-example-arrow {
+  font-weight: 800;
+  color: var(--palm-deep);
+}
+
+.letter-day-example-meaning {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.letter-day-writing-pad {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-height 0.35s ease,
+    opacity 0.3s ease,
+    margin 0.3s ease;
+}
+
+.letter-day-writing-pad.is-open {
+  max-height: 520px;
+  margin-top: 24px;
+  padding-top: 22px;
+  opacity: 1;
+  overflow: visible;
+  pointer-events: auto;
+  border-top: 3px solid var(--line);
+}
+
+.letter-day-pad-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.letter-day-pad-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-day-pad-title-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.letter-day-pad-hint {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.letter-day-pad-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.letter-day-pad-tools .btn-sm {
+  min-height: 40px;
+  font-size: 15px;
+}
+
+.letter-day-canvas-wrap {
+  position: relative;
+  height: 14rem;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 3px solid color-mix(in srgb, var(--sun) 40%, var(--line));
+  background: var(--bg);
+  box-shadow: inset 0 2px 10px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+@media (min-width: 560px) {
+  .letter-day-canvas-wrap {
+    height: 16rem;
+  }
+}
+
+.letter-day-canvas-guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-coptic);
+  font-size: clamp(7rem, 22vw, 10rem);
+  line-height: 1;
+  color: color-mix(in srgb, var(--ink) 9%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.letter-day-canvas-guide-line {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed color-mix(in srgb, var(--line) 90%, transparent);
+}
+
+.letter-day-canvas-guide-line--mid {
+  top: 50%;
+}
+
+.letter-day-canvas-guide-line--base {
+  bottom: 2rem;
+  border-color: color-mix(in srgb, var(--sun) 25%, var(--line));
+}
+
+.letter-day-canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+@keyframes letter-day-speak-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--sun) 55%, transparent);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.letter-day-speaking {
+  animation: letter-day-speak-pulse 0.65s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-day-speaking {
+    animation: none;
+  }
+
+  .letter-day-writing-pad {
+    transition: none;
+  }
+}

@@ -1,0 +1,121 @@
+.custom-select-field {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.custom-select {
+  position: relative;
+}
+
+.custom-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 3px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-press);
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.custom-select-trigger:hover {
+  border-color: color-mix(in srgb, var(--nile-deep) 40%, var(--line));
+}
+
+.custom-select-trigger:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--nile-deep) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.custom-select.is-open .custom-select-trigger {
+  border-color: var(--nile-deep);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.custom-select-value {
+  flex: 1;
+  min-width: 0;
+}
+
+.custom-select-value.is-placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.custom-select-chevron {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.custom-select.is-open .custom-select-chevron {
+  transform: rotate(180deg);
+}
+
+.custom-select-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 3px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 3px solid var(--nile-deep);
+  border-top: none;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.custom-select-menu[hidden] {
+  display: none;
+}
+
+.custom-select-option {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.custom-select-option:hover,
+.custom-select-option:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+
+.custom-select-option[aria-selected='true'] {
+  background: color-mix(in srgb, var(--nile-deep) 14%, var(--surface));
+  color: var(--nile-deep);
+  font-weight: 600;
+}
+
+.custom-select.is-invalid .custom-select-trigger {
+  border-color: var(--berry-deep);
+}

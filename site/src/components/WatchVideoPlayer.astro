@@ -1,0 +1,52 @@
+---
+import WatchFantasyPlayIcon from './WatchFantasyPlayIcon.astro'
+import { youtubeNocookieEmbedUrl } from '../lib/youtube'
+
+interface Props {
+  youtubeId: string
+  title: string
+  mode: 'poster' | 'playing'
+  href?: string
+}
+
+const { youtubeId, title, mode, href } = Astro.props
+const posterMax = `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`
+const posterHq = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+const embedSrc = youtubeNocookieEmbedUrl(youtubeId, { autoplay: mode === 'playing' })
+---
+
+<div
+  class:list={['watch-embed', mode === 'playing' && 'is-playing']}
+  data-youtube-id={youtubeId}
+>
+  <div class="watch-embed-screen">
+    {
+      mode === 'playing' ? (
+        <iframe
+          src={embedSrc}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        />
+      ) : (
+        <a class="watch-embed-play watch-embed-link" href={href} aria-label={`Play ${title}`}>
+          <img
+            class="watch-poster"
+            src={posterMax}
+            data-fallback={posterHq}
+            alt=""
+            width={1280}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="watch-play-fantasy">
+            <WatchFantasyPlayIcon />
+          </span>
+          <span class="watch-embed-retro-label">Press play</span>
+        </a>
+      )
+    }
+  </div>
+</div>

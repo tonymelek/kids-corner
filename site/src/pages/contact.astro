@@ -1,0 +1,94 @@
+---
+import MainLayout from '../layouts/MainLayout.astro'
+import PageHero from '../components/PageHero.astro'
+import { contactFormUrl } from '../lib/contact'
+import '../styles/content-pages.css'
+
+const roleOptions = [
+  { value: 'Parent', label: 'Parent' },
+  { value: 'Sunday School Servant', label: 'Sunday School Servant' },
+  { value: 'Primary Stage Student', label: 'Primary stage student' },
+  { value: 'Other', label: 'Other' },
+]
+---
+
+<MainLayout
+  title="Contact Us"
+  description="Contact Coptic World Kids — questions, story requests, giving, and ideas from parents, servants, and supporters in Melbourne and worldwide."
+  canonicalPath="/contact"
+>
+  <PageHero
+    badge="Say hello"
+    headline="We’d Love to Hear From You!"
+    subheadline="Parents, servants, and supporters — send a message and we’ll get back to you soon."
+  />
+
+  <div class="content-shell">
+    <div class="wrap wrap--wide">
+      <section class="content-panel contact-panel" aria-labelledby="contact-heading">
+        <div class="contact-thanks" id="contact-thanks" hidden role="status">
+          Thank you for reaching out! We’ve received your message and appreciate your support for
+          Coptic World Kids.
+        </div>
+
+        <div class="contact-form-panel" id="contact-form-panel">
+          <h2 class="contact-form-heading" id="contact-heading">Send a message</h2>
+          <p class="contact-form-lead muted" id="contact-form-lead">
+            Questions, story requests, lesson ideas, or a friendly hello — all are welcome.
+          </p>
+
+          <p class="contact-form-error" id="contact-form-error" hidden role="alert"></p>
+
+          <form
+            class="contact-form"
+            id="contact-form"
+            action={contactFormUrl}
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="subject" value="Coptic World Kids — contact form" />
+            <input
+              type="text"
+              name="bot-field"
+              class="contact-honeypot"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+
+            <label>
+              Your Name
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+
+            <label>
+              Email Address
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+
+            <label>
+              I am a…
+              <select name="role" class="contact-select" required>
+                <option value="" disabled selected>Select one</option>
+                {
+                  roleOptions.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <label>
+              Message
+              <textarea name="message" required></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-blue">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../scripts/contact-form.ts"></script>
+</MainLayout>

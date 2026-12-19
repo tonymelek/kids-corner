@@ -1,0 +1,106 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro'
+import PageHero from '../../components/PageHero.astro'
+import SupportDonate from '../../components/SupportDonate.astro'
+import '../../styles/content-pages.css'
+
+const metaDescription =
+  'Coptic World Kids — from Sunday School in Egypt to Melbourne: interactive Orthodox stories, lessons, and tools for children, parents, and servants.'
+---
+
+<MainLayout
+  title="About Us"
+  description={metaDescription}
+  canonicalPath="/about"
+>
+  <PageHero
+    badge="For kids, parents & servants"
+    headline="Where Timeless Faith Meets Modern Creativity."
+    subheadline="Engaging Coptic stories, interactive lessons, and AI-assisted learning tools for children in Australia and around the world."
+  />
+
+  <div class="content-shell">
+    <div class="wrap wrap--wide">
+      <section class="content-panel content-panel--soft" aria-labelledby="our-story">
+        <h2 id="our-story">
+          <span class="content-panel-icon" aria-hidden="true">📜</span>
+          Our story
+        </h2>
+        <ol class="story-timeline story-timeline--compact">
+          <li class="story-step">
+            <div class="story-step-marker">
+              <span class="story-step-dot" aria-hidden="true">🇪🇬</span>
+            </div>
+            <div>
+              <p>
+                Long before <a href="https://kids.coptic-world.com.au">kids.coptic-world.com.au</a>{' '}
+                existed, I served Primary Sunday School in Egypt — teaching Bible stories, hymns, and
+                saints to curious kids who learn best through wonder, pictures, and feeling part of
+                the lesson.
+              </p>
+            </div>
+          </li>
+          <li class="story-step">
+            <div class="story-step-marker">
+              <span class="story-step-dot" aria-hidden="true">🇦🇺</span>
+            </div>
+            <div>
+              <p>
+                Life brought me to Melbourne and a career in software engineering. As AI opened new
+                doors for creativity, I wondered: what if Sunday School heart, engineering skill, and
+                thoughtful AI could work together — not to replace servants or parents, but to help
+                busy families share our heritage in ways kids actually enjoy?
+              </p>
+            </div>
+          </li>
+          <li class="story-step story-step--highlight">
+            <div class="story-step-marker">
+              <span class="story-step-dot" aria-hidden="true">🌟</span>
+            </div>
+            <div>
+              <p>
+                That question became <strong>Coptic World Kids</strong>: ad-free resources rooted in
+                Orthodox teaching, built so the next generation can grow in faith and joy — at church,
+                at home, and anywhere in the world.
+              </p>
+            </div>
+          </li>
+        </ol>
+        <div class="content-pill-row" aria-label="Highlights">
+          <span class="content-pill">Sunday School roots</span>
+          <span class="content-pill">Melbourne, Australia</span>
+          <span class="content-pill">Ad-free &amp; kid-safe</span>
+        </div>
+      </section>
+
+      <section class="content-panel" aria-labelledby="what-we-offer">
+        <h2 id="what-we-offer">
+          <span class="content-panel-icon" aria-hidden="true">🎁</span>
+          What we offer
+        </h2>
+        <ul class="offer-grid offer-grid--short">
+          <li class="offer-card offer-card--stories">
+            <span class="offer-card-icon" aria-hidden="true">📖</span>
+            <p class="offer-card-tagline">Bible &amp; saint stories for kids</p>
+          </li>
+          <li class="offer-card offer-card--media">
+            <span class="offer-card-icon" aria-hidden="true">🎨</span>
+            <p class="offer-card-tagline">Art, animation &amp; activities</p>
+          </li>
+          <li class="offer-card offer-card--servants">
+            <span class="offer-card-icon" aria-hidden="true">🤝</span>
+            <p class="offer-card-tagline">Help for servants and parents</p>
+          </li>
+        </ul>
+      </section>
+
+      <SupportDonate />
+
+      <div class="content-cta-bar">
+        <a class="btn btn-palm" href="/watch">Try Watch</a>
+        <a class="btn btn-blue" href="/lessons">Browse lessons</a>
+        <a class="btn btn-ghost" href="/contact">Contact us</a>
+      </div>
+    </div>
+  </div>
+</MainLayout>

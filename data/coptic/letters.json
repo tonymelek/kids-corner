@@ -1,0 +1,623 @@
+[
+  {
+    "letter": "Ⲁ",
+    "name": "Alpha",
+    "sound": [
+      "a"
+    ],
+    "words": [
+      {
+        "word": "ⲁⲃⲃⲁ",
+        "meaning": "title for church saints",
+        "translit": "ava"
+      },
+      {
+        "word": "ⲁⲛⲟⲕ",
+        "meaning": "I (am)",
+        "translit": "anok"
+      }
+    ],
+    "lowercase": "ⲁ"
+  },
+  {
+    "letter": "Ⲃ",
+    "name": "Beta",
+    "sound": [
+      "v",
+      "b"
+    ],
+    "words": [
+      {
+        "word": "ⲃⲱⲕ",
+        "meaning": "to go",
+        "translit": "vok"
+      },
+      {
+        "word": "ⲃⲁⲕⲓ",
+        "meaning": "city",
+        "translit": "vaki"
+      }
+    ],
+    "lowercase": "ⲃ"
+  },
+  {
+    "letter": "Ⲅ",
+    "name": "Gamma",
+    "sound": [
+      "g"
+    ],
+    "words": [
+      {
+        "word": "ⲅⲉⲛⲉⲁ",
+        "meaning": "generation",
+        "translit": "genea"
+      },
+      {
+        "word": "ⲅⲁⲗⲓⲗⲁⲓⲁ",
+        "meaning": "Galilee",
+        "translit": "galilaia"
+      }
+    ],
+    "lowercase": "ⲅ"
+  },
+  {
+    "letter": "Ⲇ",
+    "name": "Delta",
+    "sound": [
+      "d"
+    ],
+    "words": [
+      {
+        "word": "ⲇⲁⲩⲓⲇ",
+        "meaning": "David",
+        "translit": "david"
+      },
+      {
+        "word": "ⲇⲓⲁⲃⲟⲗⲟⲥ",
+        "meaning": "devil",
+        "translit": "diavolos"
+      }
+    ],
+    "lowercase": "ⲇ"
+  },
+  {
+    "letter": "Ⲉ",
+    "name": "Epsilon",
+    "sound": [
+      "e"
+    ],
+    "words": [
+      {
+        "word": "ⲉⲃⲟⲗ",
+        "meaning": "out, from",
+        "translit": "evol"
+      },
+      {
+        "word": "ⲉⲛⲉϩ",
+        "meaning": "forever",
+        "translit": "eneh"
+      }
+    ],
+    "lowercase": "ⲉ"
+  },
+  {
+    "letter": "Ⲍ",
+    "name": "Zeta",
+    "sound": [
+      "z"
+    ],
+    "words": [
+      {
+        "word": "ⲍⲱⲏ",
+        "meaning": "life",
+        "translit": "zoi"
+      },
+      {
+        "word": "ⲍⲁⲭⲁⲣⲓⲁⲥ",
+        "meaning": "Zechariah",
+        "translit": "zakarias"
+      }
+    ],
+    "lowercase": "ⲍ"
+  },
+  {
+    "letter": "Ⲏ",
+    "name": "Eta",
+    "sound": [
+      "ee",
+      "i"
+    ],
+    "words": [
+      {
+        "word": "ⲏⲣⲡ",
+        "meaning": "wine",
+        "translit": "irp"
+      },
+      {
+        "word": "ⲏⲗⲓⲁⲥ",
+        "meaning": "Elijah",
+        "translit": "ilias"
+      }
+    ],
+    "lowercase": "ⲏ"
+  },
+  {
+    "letter": "Ⲑ",
+    "name": "Theta",
+    "sound": [
+      "th"
+    ],
+    "words": [
+      {
+        "word": "ⲑⲉⲟⲧⲟⲕⲟⲥ",
+        "meaning": "Theotokos (Mother of God)",
+        "translit": "theotokos"
+      },
+      {
+        "word": "ⲑⲁⲓ",
+        "meaning": "this (feminine)",
+        "translit": "thai"
+      }
+    ],
+    "lowercase": "ⲑ"
+  },
+  {
+    "letter": "Ⲓ",
+    "name": "Iota",
+    "sound": [
+      "i",
+      "y"
+    ],
+    "words": [
+      {
+        "word": "ⲓⲏⲥⲟⲩⲥ",
+        "meaning": "Jesus",
+        "translit": "iisous"
+      },
+      {
+        "word": "ⲓⲣⲓ",
+        "meaning": "to do, to make",
+        "translit": "iri"
+      }
+    ],
+    "lowercase": "ⲓ"
+  },
+  {
+    "letter": "Ⲕ",
+    "name": "Kappa",
+    "sound": [
+      "k"
+    ],
+    "words": [
+      {
+        "word": "ⲕⲁϩⲓ",
+        "meaning": "earth",
+        "translit": "kahi"
+      },
+      {
+        "word": "ⲕⲏⲙⲓ",
+        "meaning": "Egypt",
+        "translit": "kimi"
+      }
+    ],
+    "lowercase": "ⲕ"
+  },
+  {
+    "letter": "Ⲗ",
+    "name": "Lavla",
+    "sound": [
+      "l"
+    ],
+    "words": [
+      {
+        "word": "ⲗⲁⲟⲥ",
+        "meaning": "people",
+        "translit": "laos"
+      },
+      {
+        "word": "ⲗⲟⲅⲟⲥ",
+        "meaning": "word",
+        "translit": "logos"
+      }
+    ],
+    "lowercase": "ⲗ"
+  },
+  {
+    "letter": "Ⲙ",
+    "name": "Mei",
+    "sound": [
+      "m"
+    ],
+    "words": [
+      {
+        "word": "ⲙⲁⲣⲓⲁ",
+        "meaning": "Mary",
+        "translit": "maria"
+      },
+      {
+        "word": "ⲙⲟⲩ",
+        "meaning": "death, to die",
+        "translit": "mou"
+      }
+    ],
+    "lowercase": "ⲙ"
+  },
+  {
+    "letter": "Ⲛ",
+    "name": "Nei",
+    "sound": [
+      "n"
+    ],
+    "words": [
+      {
+        "word": "ⲛⲟⲩϯ",
+        "meaning": "God",
+        "translit": "nouti"
+      },
+      {
+        "word": "ⲛⲓⲙ",
+        "meaning": "who, every",
+        "translit": "nim"
+      }
+    ],
+    "lowercase": "ⲛ"
+  },
+  {
+    "letter": "Ⲝ",
+    "name": "Xi",
+    "sound": [
+      "x",
+      "ks"
+    ],
+    "words": [
+      {
+        "word": "ⲝⲉⲛⲟⲥ",
+        "meaning": "stranger",
+        "translit": "ksenos"
+      }
+    ],
+    "lowercase": "ⲝ"
+  },
+  {
+    "letter": "Ⲟ",
+    "name": "Omicron",
+    "sound": [
+      "o"
+    ],
+    "words": [
+      {
+        "word": "ⲟⲩⲟϩ",
+        "meaning": "and",
+        "translit": "owoh"
+      },
+      {
+        "word": "ⲟⲣⲑⲟⲇⲟⲝⲟⲥ",
+        "meaning": "orthodox",
+        "translit": "orthozoxos"
+      }
+    ],
+    "lowercase": "ⲟ"
+  },
+  {
+    "letter": "Ⲡ",
+    "name": "Pi",
+    "sound": [
+      "p"
+    ],
+    "words": [
+      {
+        "word": "ⲡⲁⲣⲑⲉⲛⲟⲥ",
+        "meaning": "virgin",
+        "translit": "parthenos"
+      },
+      {
+        "word": "ⲡⲓⲥⲧⲓⲥ",
+        "meaning": "faith",
+        "translit": "pistis"
+      }
+    ],
+    "lowercase": "ⲡ"
+  },
+  {
+    "letter": "Ⲣ",
+    "name": "Rho",
+    "sound": [
+      "r"
+    ],
+    "words": [
+      {
+        "word": "ⲣⲱⲙⲓ",
+        "meaning": "man",
+        "translit": "romi"
+      },
+      {
+        "word": "ⲣⲁⲛ",
+        "meaning": "name",
+        "translit": "ran"
+      }
+    ],
+    "lowercase": "ⲣ"
+  },
+  {
+    "letter": "Ⲥ",
+    "name": "Sigma",
+    "sound": [
+      "s"
+    ],
+    "words": [
+      {
+        "word": "ⲥⲟⲫⲓⲁ",
+        "meaning": "wisdom",
+        "translit": "sofia"
+      },
+      {
+        "word": "ⲥⲟⲛ",
+        "meaning": "brother",
+        "translit": "son"
+      }
+    ],
+    "lowercase": "ⲥ"
+  },
+  {
+    "letter": "Ⲧ",
+    "name": "Tav",
+    "sound": [
+      "t"
+    ],
+    "words": [
+      {
+        "word": "ⲧⲁⲓⲟ",
+        "meaning": "honour",
+        "translit": "taio"
+      },
+      {
+        "word": "ⲧⲣⲓⲁⲥ",
+        "meaning": "Trinity",
+        "translit": "trias"
+      }
+    ],
+    "lowercase": "ⲧ"
+  },
+  {
+    "letter": "Ⲩ",
+    "name": "Upsilon",
+    "sound": [
+      "ee",
+      "u"
+    ],
+    "words": [
+      {
+        "word": "ⲩⲓⲟⲥ",
+        "meaning": "son",
+        "translit": "yios"
+      },
+      {
+        "word": "ⲩⲙⲛⲟⲥ",
+        "meaning": "hymn",
+        "translit": "ymnos"
+      }
+    ],
+    "lowercase": "ⲩ"
+  },
+  {
+    "letter": "Ⲫ",
+    "name": "Phi",
+    "sound": [
+      "f",
+      "ph"
+    ],
+    "words": [
+      {
+        "word": "ⲫⲁⲓ",
+        "meaning": "this (masculine)",
+        "translit": "fai"
+      },
+      {
+        "word": "ⲫⲏ",
+        "meaning": "he who",
+        "translit": "fi"
+      }
+    ],
+    "lowercase": "ⲫ"
+  },
+  {
+    "letter": "Ⲭ",
+    "name": "Chi",
+    "sound": [
+      "kh"
+    ],
+    "words": [
+      {
+        "word": "ⲭⲣⲓⲥⲧⲟⲥ",
+        "meaning": "Christ",
+        "translit": "khrestos"
+      },
+      {
+        "word": "ⲭⲉⲣⲉ",
+        "meaning": "hail, rejoice",
+        "translit": "Shere"
+      }
+    ],
+    "lowercase": "ⲭ"
+  },
+  {
+    "letter": "Ⲯ",
+    "name": "Psi",
+    "sound": [
+      "ps"
+    ],
+    "words": [
+      {
+        "word": "ⲯⲁⲗⲙⲟⲥ",
+        "meaning": "psalm",
+        "translit": "epsalmos"
+      },
+      {
+        "word": "ⲯⲩⲭⲏ",
+        "meaning": "soul",
+        "translit": "epsishi"
+      }
+    ],
+    "lowercase": "ⲯ"
+  },
+  {
+    "letter": "Ⲱ",
+    "name": "Omega",
+    "sound": [
+      "o"
+    ],
+    "words": [
+      {
+        "word": "ⲱⲟⲩ",
+        "meaning": "glory",
+        "translit": "ow-ou"
+      },
+      {
+        "word": "ⲱⲛϧ",
+        "meaning": "to live, life",
+        "translit": "onkh"
+      }
+    ],
+    "lowercase": "ⲱ"
+  },
+  {
+    "letter": "Ϣ",
+    "name": "Shai",
+    "sound": [
+      "sh"
+    ],
+    "words": [
+      {
+        "word": "ϣⲏⲣⲓ",
+        "meaning": "son, child",
+        "translit": "shiri"
+      },
+      {
+        "word": "ϣⲱⲡⲓ",
+        "meaning": "to become, to be",
+        "translit": "shopi"
+      }
+    ],
+    "lowercase": "ϣ"
+  },
+  {
+    "letter": "Ϥ",
+    "name": "Fai",
+    "sound": [
+      "f"
+    ],
+    "words": [
+      {
+        "word": "ϥⲓ",
+        "meaning": "to carry",
+        "translit": "fi"
+      },
+      {
+        "word": "ϥⲧⲟⲩ",
+        "meaning": "four",
+        "translit": "ftou"
+      }
+    ],
+    "lowercase": "ϥ"
+  },
+  {
+    "letter": "Ϧ",
+    "name": "Khai",
+    "sound": [
+      "kh"
+    ],
+    "words": [
+      {
+        "word": "ϧⲉⲛ",
+        "meaning": "in",
+        "translit": "khen"
+      },
+      {
+        "word": "ϧⲱⲃ",
+        "meaning": "thing",
+        "translit": "khov"
+      }
+    ],
+    "lowercase": "ϧ"
+  },
+  {
+    "letter": "Ϩ",
+    "name": "Hori",
+    "sound": [
+      "h"
+    ],
+    "words": [
+      {
+        "word": "ϩⲁⲙⲏⲛ",
+        "meaning": "amen",
+        "translit": "hamin"
+      },
+      {
+        "word": "ϩⲓⲧⲉⲛ",
+        "meaning": "by, through",
+        "translit": "hiten"
+      }
+    ],
+    "lowercase": "ϩ"
+  },
+  {
+    "letter": "Ϫ",
+    "name": "Janja",
+    "sound": [
+      "j"
+    ],
+    "words": [
+      {
+        "word": "ϫⲉ",
+        "meaning": "that",
+        "translit": "je"
+      },
+      {
+        "word": "ϫⲱ",
+        "meaning": "to say",
+        "translit": "go"
+      }
+    ],
+    "lowercase": "ϫ"
+  },
+  {
+    "letter": "Ϭ",
+    "name": "Chima",
+    "sound": [
+      "ch"
+    ],
+    "words": [
+      {
+        "word": "ϭⲓ",
+        "meaning": "to take, receive",
+        "translit": "shi"
+      },
+      {
+        "word": "ϭⲟⲙ",
+        "meaning": "power",
+        "translit": "tshom"
+      }
+    ],
+    "lowercase": "ϭ"
+  },
+  {
+    "letter": "Ϯ",
+    "name": "Ti",
+    "sound": [
+      "ti"
+    ],
+    "words": [
+      {
+        "word": "ϯ",
+        "meaning": "to give",
+        "translit": "ti"
+      },
+      {
+        "word": "ϯⲫⲉ",
+        "meaning": "the heaven",
+        "translit": "tife"
+      }
+    ],
+    "lowercase": "ϯ"
+  }
+]

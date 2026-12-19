@@ -8,6 +8,26 @@ export type NavItem = {
   dotColor: string
 }
 
+/** About & contact — hero subnav + mobile drawer */
+export const infoNav: NavItem[] = [
+  {
+    href: '/about',
+    label: 'About',
+    mobileLabel: 'About',
+    icon: '✨',
+    dotColor: 'var(--grape)',
+  },
+  {
+    href: '/contact',
+    label: 'Contact',
+    mobileLabel: 'Contact',
+    icon: '💌',
+    dotColor: 'var(--berry)',
+  },
+]
+
+export const headerInfoNav: NavItem[] = infoNav
+
 export const primaryNav: NavItem[] = [
   {
     href: '/watch',
@@ -32,9 +52,23 @@ export const primaryNav: NavItem[] = [
   },
 ]
 
+function normalizePath(pathname: string): string {
+  let path = pathname.endsWith('/index.html')
+    ? pathname.replace(/\/index\.html$/, '') || '/'
+    : pathname
+  if (path.endsWith('.html')) path = path.slice(0, -5)
+  if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1)
+  return path
+}
+
 export function navCurrent(pathname: string, href: string): 'page' | undefined {
-  const path =
-    pathname.endsWith('/index.html') ? pathname.replace(/\/index\.html$/, '') || '/' : pathname
+  const path = normalizePath(pathname)
   if (href === '/') return path === '/' ? 'page' : undefined
+  if (href === '/about') return path === '/about' ? 'page' : undefined
   return path === href || path.startsWith(`${href}/`) ? 'page' : undefined
+}
+
+export function isInfoPage(pathname: string): boolean {
+  const path = normalizePath(pathname)
+  return path === '/about' || path.startsWith('/about/') || path === '/contact'
 }

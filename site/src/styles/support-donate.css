@@ -1,0 +1,64 @@
+.support-donate {
+  margin-bottom: 20px;
+}
+
+.support-donate-inner {
+  padding: 24px 26px;
+  border-radius: var(--r-lg);
+  border: 3px solid color-mix(in srgb, var(--sun) 55%, var(--line));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--sun) 16%, var(--surface)),
+    var(--surface)
+  );
+  box-shadow: var(--shadow);
+}
+
+.support-donate h2 {
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 600;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.support-donate p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.support-donate p strong {
+  font-weight: 600;
+}
+
+.support-donate-note {
+  font-size: 15px !important;
+  margin-bottom: 0 !important;
+}
+
+.support-donate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.support-donate--compact .support-donate-inner {
+  padding: 18px 20px;
+}
+
+.support-donate--compact h2 {
+  font-size: 1.15rem;
+}
+
+.support-donate--compact p:not(.support-donate-note) {
+  display: none;
+}
+
+.support-donate--compact .support-donate-note {
+  display: block;
+}

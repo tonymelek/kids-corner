@@ -1,0 +1,179 @@
+.watch-row {
+  margin-top: 28px;
+}
+
+.watch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 720px) {
+  .watch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.watch-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Retro “TV” frame */
+.watch-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #6b5344 0%, #4a382c 48%, #362820 100%);
+  border: 4px solid #2a2118;
+  box-shadow:
+    0 6px 0 #1a1410,
+    0 14px 28px rgba(34, 48, 74, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.12);
+}
+
+.watch-embed-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f1a33;
+  border: 3px solid #1a1410;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+}
+
+.watch-embed-play,
+.watch-embed-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.watch-embed-play:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.watch-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.watch-embed-play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 26, 51, 0.05) 0%,
+    rgba(15, 26, 51, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+.watch-play-fantasy {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform 0.15s ease;
+}
+
+.watch-embed-play:hover .watch-play-fantasy,
+.watch-embed-play:focus-visible .watch-play-fantasy,
+.watch-embed-link:hover .watch-play-fantasy,
+.watch-embed-link:focus-visible .watch-play-fantasy {
+  transform: scale(1.06);
+}
+
+.watch-embed-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.watch-page--single .watch-embed {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.watch-back {
+  margin-top: 12px;
+}
+
+.watch-single-meta {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.watch-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.watch-card h3 a:hover {
+  color: var(--nile-deep);
+}
+
+.watch-fantasy-play-icon {
+  display: block;
+  width: clamp(72px, 22vw, 104px);
+  height: auto;
+}
+
+.watch-embed-retro-label {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  z-index: 3;
+  translate: -50% 0;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(34, 48, 74, 0.75);
+  color: #fff9ee;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.watch-embed.is-playing .watch-embed-screen {
+  background: #000;
+}
+
+.watch-embed.is-playing iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.watch-card h3 {
+  margin: 14px 0 6px;
+  font-size: 1.15rem;
+}

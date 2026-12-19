@@ -16,6 +16,9 @@ importers:
       astro:
         specifier: ^5.16.6
         version: 5.18.2(@types/node@26.6.12)(rollup@4.71.1)(typescript@5.9.3)
+      coptic-pronounce:
+        specifier: ^1.6.0
+        version: 1.6.0
       three:
         specifier: ^0.187.0
         version: 0.187.0
@@ -870,6 +873,9 @@ packages:
   cookie@1.1.1:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
+
+  coptic-pronounce@1.6.0:
+    resolution: {integrity: sha512-PZ6kNg9d8BkPnj8X9Ii8mS0DG4WIeBnigpteJOIBxi8UjLMr4uDigeCSBhv7A6HrmcwcU+AFxwxx/d+CgItxfA==}
 
   crossws@0.3.5:
     resolution: {integrity: sha512-ojKiDvcmByhwa8YYqbQI/hg7MEU0NC03+pSdEq4ZUnZR9xXpwk7E43SMNGkn+JxJGPFtNvQ48+vV2p+P1ml5PA==}
@@ -2417,6 +2423,8 @@ snapshots:
   cookie-es@1.2.3: {}
 
   cookie@1.1.1: {}
+
+  coptic-pronounce@1.6.0: {}
 
   crossws@0.3.5:
     dependencies:

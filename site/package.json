@@ -11,6 +11,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.6.1",
     "astro": "^5.16.6",
+    "coptic-pronounce": "^1.6.0",
     "three": "^0.187.0"
   },
   "devDependencies": {

@@ -1,0 +1,64 @@
+---
+import '../styles/custom-select.css'
+
+export type SelectOption = {
+  value: string
+  label: string
+}
+
+interface Props {
+  name: string
+  id?: string
+  label: string
+  options: SelectOption[]
+  placeholder?: string
+  required?: boolean
+}
+
+const {
+  name,
+  id = name,
+  label,
+  options,
+  placeholder = 'Select one',
+  required = false,
+} = Astro.props
+---
+
+<div class="custom-select-field">
+  <span id={`${id}-label`}>{label}</span>
+  <div
+    class="custom-select"
+    data-custom-select
+    data-required={required ? 'true' : undefined}
+  >
+    <input type="hidden" name={name} id={id} value="" />
+    <button
+      type="button"
+      class="custom-select-trigger"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+      aria-labelledby={`${id}-label`}
+    >
+      <span class="custom-select-value is-placeholder">{placeholder}</span>
+      <span class="custom-select-chevron" aria-hidden="true">▾</span>
+    </button>
+    <ul class="custom-select-menu" role="listbox" aria-labelledby={`${id}-label`} hidden>
+      {
+        options.map((option) => (
+          <li>
+            <button
+              type="button"
+              class="custom-select-option"
+              role="option"
+              data-value={option.value}
+              aria-selected="false"
+            >
+              {option.label}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

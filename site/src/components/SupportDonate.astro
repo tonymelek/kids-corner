@@ -1,0 +1,45 @@
+---
+import { support } from '../lib/support'
+import '../styles/support-donate.css'
+
+interface Props {
+  variant?: 'panel' | 'compact'
+}
+
+const { variant = 'panel' } = Astro.props
+---
+
+<section
+  class:list={['support-donate', variant === 'compact' && 'support-donate--compact']}
+  id="support"
+  aria-labelledby="support-heading"
+>
+  <div class="support-donate-inner">
+    <div class="support-donate-copy">
+      <h2 id="support-heading">
+        <span class="content-panel-icon" aria-hidden="true">💛</span>
+        Help us keep growing
+      </h2>
+      <p>
+        Coptic World Kids is <strong>ad-free</strong> and built with care for families and Sunday
+        School servants. Your support helps cover hosting, creative tools, and the time it takes to
+        make new stories, lessons, and games — so children here in Australia and around the world can
+        keep learning in joy.
+      </p>
+      <p class="support-donate-note muted">
+        Every gift, large or small, helps this ministry continue. Secure giving via Square — thank
+        you for your generosity.
+      </p>
+    </div>
+    <div class="support-donate-actions">
+      <a
+        class="btn btn-sun"
+        href={support.giveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {support.giveLabel}
+      </a>
+    </div>
+  </div>
+</section>

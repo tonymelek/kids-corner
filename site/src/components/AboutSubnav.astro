@@ -1,0 +1,22 @@
+---
+import { infoNav, navCurrent } from '../lib/nav'
+
+const path = Astro.url.pathname
+---
+
+<nav class="info-subnav" aria-label="About this site">
+  {
+    infoNav.map((item) => (
+      <a
+        class="info-subnav-link"
+        href={item.href}
+        aria-current={navCurrent(path, item.href)}
+      >
+        <span class="info-subnav-icon" aria-hidden="true">
+          {item.icon}
+        </span>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>

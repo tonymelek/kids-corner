@@ -39,7 +39,7 @@
   --tap: 48px;
   --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
   --font-body: 'Nunito', 'Fredoka', system-ui, sans-serif;
-  --font-coptic: 'Noto Sans Coptic', 'CopticLiturgical', 'Fredoka', sans-serif;
+  --font-coptic: 'CopticLiturgical', 'Noto Sans Coptic', 'Fredoka', sans-serif;
   --focus: #e8456b;
   color-scheme: light;
 }

@@ -1,0 +1,158 @@
+---
+import copticLetters from '@data/coptic/letters.json'
+import type { CopticLetter } from '../lib/coptic/letterDay.ts'
+import {
+  formatLetterSound,
+  letterCategory,
+  letterOfDayIndex,
+  letterSoundHint,
+  letterSpeakText,
+  wordSpeakText,
+  wordTranslit,
+} from '../lib/coptic/letterDay.ts'
+import '../styles/letter-day.css'
+
+const letters = copticLetters as CopticLetter[]
+const index = letterOfDayIndex()
+const letter = letters[index]
+const lower = letter.lowercase
+const sound = formatLetterSound(letter.sound)
+const hintWord = letterSoundHint(letter.sound)
+const speakText = letterSpeakText(letter)
+const category = letterCategory(letter.name)
+
+const payload = {
+  name: letter.name,
+  speakText,
+  words: letter.words.map((w) => {
+    const translit = wordTranslit(w)
+    return {
+      speak: translit || wordSpeakText(w),
+    }
+  }),
+}
+
+const highlightChars = new Set([letter.letter, lower])
+---
+
+<section class="section wrap letter-day-section" aria-labelledby="letter-day-heading">
+  <h2 id="letter-day-heading">Coptic letter of the day</h2>
+
+  <div class="letter-day-root card letter-day-panel" data-payload={JSON.stringify(payload)}>
+    <span class="letter-day-watermark coptic" lang="cop" aria-hidden="true">
+      {letter.letter}
+    </span>
+
+    <div class="letter-day-grid">
+      <div class="letter-day-visual">
+        <div class="letter-day-glow">
+          <div class="letter-day-glyph-box">
+            <button
+              type="button"
+              class="letter-day-sound-btn letter-day-sound-btn--corner"
+              data-speak-letter
+              aria-label={`Listen to ${letter.name}`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9 2 9v6h4l5 4V5z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+            <div class="letter-day-lower-badge" title="Lowercase form">
+              <span>lower</span>
+              <span class="coptic" lang="cop">{lower}</span>
+            </div>
+            <p class="letter-day-glyph-main coptic" lang="cop">{letter.letter}</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sun letter-day-pad-toggle" data-pad-toggle>
+          <span data-pad-toggle-label>Practice writing</span>
+        </button>
+      </div>
+
+      <div class="letter-day-details">
+        <div class="letter-day-name-row">
+          <h3 class="letter-day-name">{letter.name}</h3>
+          <span class="letter-day-pill">{category}</span>
+        </div>
+
+        <div class="letter-day-sound-row">
+          <span>
+            Sounds like{' '}
+            <strong class="letter-day-sound-chip">&ldquo;{sound}&rdquo;</strong>
+          </span>
+          <span class="letter-day-sound-hint">
+            (as in <strong>{hintWord}</strong>)
+          </span>
+        </div>
+
+        <hr class="letter-day-divider" />
+
+        {letter.words.length > 0 && (
+          <div class="letter-day-examples">
+            <h4 class="letter-day-examples-title">Examples</h4>
+            <ul class="letter-day-example-list">
+              {letter.words.map((entry) => {
+                const translit = wordTranslit(entry)
+                return (
+                <li class="letter-day-example-item">
+                  <div class="letter-day-example-line">
+                    <span class="letter-day-example-word" lang="cop">
+                      {[...entry.word].map((ch) =>
+                        highlightChars.has(ch) ? (
+                          <span class="letter-day-word-mark">{ch}</span>
+                        ) : (
+                          ch
+                        ),
+                      )}
+                    </span>
+                    {translit && (
+                      <span class="letter-day-example-translit">({translit})</span>
+                    )}
+                    <span class="letter-day-example-arrow" aria-hidden="true">--&gt;</span>
+                    <span class="letter-day-example-meaning">{entry.meaning}</span>
+                  </div>
+                </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
+
+      </div>
+    </div>
+
+    <section class="letter-day-writing-pad" data-writing-pad aria-label="Writing practice">
+      <div class="letter-day-pad-head">
+        <div>
+          <h4 class="letter-day-pad-title">
+            <span class="letter-day-pad-title-dot" aria-hidden="true"></span>
+            Try writing {letter.name}
+          </h4>
+          <p class="letter-day-pad-hint">
+            Trace over the faint guide letter with your mouse or finger.
+          </p>
+        </div>
+        <div class="letter-day-pad-tools">
+          <button type="button" class="btn btn-ghost btn-sm" data-undo-stroke>Undo</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-clear-canvas>Clear</button>
+        </div>
+      </div>
+      <div class="letter-day-canvas-wrap">
+        <div class="letter-day-canvas-guide coptic" lang="cop" data-canvas-guide>
+          {letter.letter}
+        </div>
+        <div class="letter-day-canvas-guide-line letter-day-canvas-guide-line--mid" aria-hidden="true"></div>
+        <div class="letter-day-canvas-guide-line letter-day-canvas-guide-line--base" aria-hidden="true"></div>
+        <canvas class="letter-day-canvas" data-trace-canvas aria-label={`Trace the letter ${letter.name}`}></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { bootLetterDay } from '../scripts/letter-day.ts'
+
+    bootLetterDay(document.querySelector('.letter-day-root'))
+  </script>
+</section>
