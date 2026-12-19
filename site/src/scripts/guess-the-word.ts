@@ -145,7 +145,7 @@ function openResultDialog(entry: BibleEntry, outcome: RoundOutcome) {
   if (resultAbout) resultAbout.textContent = entry.about
   if (resultImage) {
     resultImage.src = entry.image
-    resultImage.alt = `Illustration of ${entry.name} from the Bible`
+    resultImage.alt = `${entry.name} — Bible character illustration`
   }
 
   lockPageScroll()

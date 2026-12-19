@@ -309,8 +309,12 @@ dialog.guess-win-dialog::backdrop {
 .guess-win-cover img {
   display: block;
   width: 100%;
+  max-height: min(42vh, 420px);
   height: auto;
+  margin: 0 auto;
+  object-fit: contain;
   border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
   border: 3px solid var(--line);
 }
 
