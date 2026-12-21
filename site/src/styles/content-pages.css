@@ -65,7 +65,7 @@
 
 .info-subnav-link[aria-current='page'] {
   border-color: var(--nile-deep);
-  background: linear-gradient(180deg, #eef6ff, var(--surface));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--nile) 18%, var(--surface)), var(--surface));
   outline: 2px solid color-mix(in srgb, var(--nile-deep) 25%, transparent);
 }
 
@@ -279,7 +279,7 @@
 
 .story-step--highlight .story-step-dot {
   border-color: var(--grape);
-  background: linear-gradient(180deg, #ebe4ff, var(--surface));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--grape) 22%, var(--surface)), var(--surface));
 }
 
 .content-cta-bar {

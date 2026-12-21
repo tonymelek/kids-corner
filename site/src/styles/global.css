@@ -748,12 +748,14 @@ button:focus-visible {
 
 .quiz-choice.correct {
   border-color: var(--palm-deep);
-  background: #ddf5ef;
+  background: color-mix(in srgb, var(--palm) 28%, var(--surface));
+  color: var(--text);
 }
 
 .quiz-choice.wrong {
   border-color: var(--berry-deep);
-  background: #ffe1ea;
+  background: color-mix(in srgb, var(--berry) 28%, var(--surface));
+  color: var(--text);
 }
 
 .progress {

@@ -169,7 +169,8 @@
 
 .cw-clue-btn.active {
   border-color: var(--nile-deep);
-  background: #ddebf;
+  background: color-mix(in srgb, var(--nile) 22%, var(--surface));
+  color: var(--text);
 }
 
 .quiz-lumi {
@@ -344,12 +345,12 @@ dialog.guess-win-dialog::backdrop {
 }
 
 .guess-win-panel.is-loss {
-  border-color: #9bb4d0;
+  border-color: color-mix(in srgb, var(--nile-deep) 42%, var(--line));
 }
 
 .guess-win-panel.is-loss .guess-result-badge {
-  background: #e8eef5;
-  color: var(--ink);
+  background: color-mix(in srgb, var(--nile-deep) 22%, var(--surface-2));
+  color: var(--text);
 }
 
 .guess-sky.is-loss .guess-word {
