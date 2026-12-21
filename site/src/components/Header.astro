@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro'
-import { primaryNav, infoNav, headerInfoNav, navCurrent } from '../lib/nav'
+import { primaryNav, infoNav, headerInfoNav, navCurrent, privacyNav } from '../lib/nav'
 
 const path = Astro.url.pathname
 ---
@@ -71,7 +71,7 @@ const path = Astro.url.pathname
     <p class="drawer-section-label">About this site</p>
     <nav class="header-drawer-nav" aria-label="About this site">
       {
-        infoNav.map((item) => (
+        [...infoNav, privacyNav].map((item) => (
           <a class="drawer-link drawer-link--info" href={item.href} aria-current={navCurrent(path, item.href)}>
             <span aria-hidden="true">{item.icon}</span>
             {item.label}

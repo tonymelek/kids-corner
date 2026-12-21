@@ -1,12 +1,13 @@
 ---
-import { infoNav, navCurrent } from '../lib/nav'
+import { infoNav, navCurrent, privacyNav } from '../lib/nav'
 
 const path = Astro.url.pathname
+const items = [...infoNav, privacyNav]
 ---
 
 <nav class="info-subnav" aria-label="About this site">
   {
-    infoNav.map((item) => (
+    items.map((item) => (
       <a
         class="info-subnav-link"
         href={item.href}

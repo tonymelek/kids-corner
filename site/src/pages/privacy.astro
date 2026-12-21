@@ -1,0 +1,115 @@
+---
+import MainLayout from '../layouts/MainLayout.astro'
+import PageHero from '../components/PageHero.astro'
+import seo from '@data/seo/privacy.json'
+import '../styles/content-pages.css'
+---
+
+<MainLayout
+  title="Privacy"
+  description="How Coptic World Kids handles contact messages, YouTube videos, and family privacy."
+  canonicalPath="/privacy"
+  jsonLd={seo}
+>
+  <PageHero
+    badge="For parents & servants"
+    headline="Privacy, in plain English"
+    subheadline="This site is made for children. Here is what we collect, what we do not collect, and how videos work."
+  />
+
+  <div class="content-shell">
+    <div class="wrap wrap--wide">
+      <section class="content-panel content-panel--soft" aria-labelledby="privacy-short">
+        <h2 id="privacy-short">
+          <span class="content-panel-icon" aria-hidden="true">🛡️</span>
+          The short version
+        </h2>
+        <p>
+          Coptic World Kids does not ask children to make accounts, and this site does not run ads or
+          advertising trackers. If a parent or servant sends the contact form, we use that message
+          only to reply. Videos play through YouTube, so please watch together.
+        </p>
+      </section>
+
+      <section class="content-panel" aria-labelledby="privacy-children">
+        <h2 id="privacy-children">
+          <span class="content-panel-icon" aria-hidden="true">👧</span>
+          Children
+        </h2>
+        <p>
+          Kids can watch, play, and learn here without signing up. We do not ask children for their
+          name, email, or any other personal details. The contact form is for parents, Sunday School
+          servants, and other adults.
+        </p>
+      </section>
+
+      <section class="content-panel" aria-labelledby="privacy-contact">
+        <h2 id="privacy-contact">
+          <span class="content-panel-icon" aria-hidden="true">💌</span>
+          Contact form
+        </h2>
+        <p>
+          If you use the <a href="/contact">contact form</a>, we receive your name, email address,
+          role, and message. That form is sent through Google Apps Script so we can read it and
+          reply. We use those details only to answer you. We do not sell them, and we do not add you
+          to a mailing list.
+        </p>
+      </section>
+
+      <section class="content-panel" aria-labelledby="privacy-site">
+        <h2 id="privacy-site">
+          <span class="content-panel-icon" aria-hidden="true">🍪</span>
+          What this site stores
+        </h2>
+        <p>
+          We do not use advertising cookies or analytics trackers on Coptic World Kids. Your browser
+          may remember daytime or evening colours on this device. That preference stays in your
+          browser and is not sent to us.
+        </p>
+        <p>
+          Pages load fonts from Google Fonts, and video pictures load from YouTube. Those services
+          can see technical details such as your IP address when the page loads, the same way many
+          websites work.
+        </p>
+      </section>
+
+      <section class="content-panel" aria-labelledby="privacy-youtube">
+        <h2 id="privacy-youtube">
+          <span class="content-panel-icon" aria-hidden="true">▶️</span>
+          YouTube videos
+        </h2>
+        <p>
+          Videos play via YouTube. This site itself is ad-free, but YouTube is a separate service.
+          After you press play, YouTube may use cookies, and ads or tracking can appear on YouTube —
+          especially if you open the video on YouTube itself.
+        </p>
+        <p>
+          Please watch together. A parent or servant can help a child stay on this site, skip away
+          from YouTube, and talk about the story afterwards.
+        </p>
+      </section>
+
+      <section class="content-panel" aria-labelledby="privacy-giving">
+        <h2 id="privacy-giving">
+          <span class="content-panel-icon" aria-hidden="true">💛</span>
+          Giving
+        </h2>
+        <p>
+          If you choose to give, the gift is handled by Square on Square’s own site. We do not
+          collect card details on Coptic World Kids.
+        </p>
+      </section>
+
+      <section class="content-panel" aria-labelledby="privacy-questions">
+        <h2 id="privacy-questions">
+          <span class="content-panel-icon" aria-hidden="true">❓</span>
+          Questions
+        </h2>
+        <p>
+          If you want a message deleted, or you have a privacy question, please
+          <a href="/contact">contact us</a>. Last updated 21 December 2026.
+        </p>
+      </section>
+    </div>
+  </div>
+</MainLayout>

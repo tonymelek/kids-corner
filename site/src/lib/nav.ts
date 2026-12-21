@@ -28,6 +28,14 @@ export const infoNav: NavItem[] = [
 
 export const headerInfoNav: NavItem[] = infoNav
 
+export const privacyNav: NavItem = {
+  href: '/privacy',
+  label: 'Privacy',
+  mobileLabel: 'Privacy',
+  icon: '🛡️',
+  dotColor: 'var(--nile-deep)',
+}
+
 export const primaryNav: NavItem[] = [
   {
     href: '/watch',
@@ -70,5 +78,10 @@ export function navCurrent(pathname: string, href: string): 'page' | undefined {
 
 export function isInfoPage(pathname: string): boolean {
   const path = normalizePath(pathname)
-  return path === '/about' || path.startsWith('/about/') || path === '/contact'
+  return (
+    path === '/about' ||
+    path.startsWith('/about/') ||
+    path === '/contact' ||
+    path === '/privacy'
+  )
 }

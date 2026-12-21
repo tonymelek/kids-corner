@@ -1,0 +1,8 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy · Coptic World Kids",
+  "description": "How Coptic World Kids handles contact messages, YouTube videos, and family privacy.",
+  "url": "https://kids.coptic-world.com.au/privacy",
+  "isPartOf": { "@type": "WebSite", "name": "Coptic World Kids", "url": "https://kids.coptic-world.com.au/" }
+}
