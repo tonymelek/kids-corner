@@ -50,7 +50,11 @@
           "duration": "1:35",
           "youtubeId": "hJlgREB5i_Y"
         },
-        { "title": "Episode 3", "status": "soon" }
+        {
+          "title": "Episode 3 — The December 25 Party Mystery",
+          "status": "ready",
+          "youtubeId": "n5WeGFoB5qY"
+        }
       ]
     },
     {
