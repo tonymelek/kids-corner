@@ -1,0 +1,85 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro'
+import censer from '@data/lessons/censer.json'
+import seoJsonLd from '@data/seo/lessons-censer.json'
+import '../../styles/censer.css'
+
+const seo = censer.seo
+---
+
+<MainLayout
+  title={seo.title.replace(' | Coptic World Kids', '')}
+  description={seo.description}
+  canonicalPath="/lessons/censer"
+  ogImage={seo.ogImage}
+  jsonLd={seoJsonLd}
+>
+  <div class="wrap" id="censer-lesson">
+    <header class="sanctuary-top">
+      <button type="button" class="btn btn-ghost btn-sm" data-back>← Lessons</button>
+      <div class="sanctuary-top-copy">
+        <h1>
+          Discover the Coptic Censer <span class="coptic">Ϯϣⲟⲩⲣⲏ</span>
+        </h1>
+        <p>
+          Explore the golden censer in 3D: what each sacred part means, how it swings with bells
+          and rising incense, and a quick quiz at the end — the 3D censer stays on screen at every
+          step.
+        </p>
+      </div>
+    </header>
+
+    <section class="seo-symbols" aria-hidden="true">
+      {
+        censer.journey.map((step) => (
+          <article id={`journey-${step.id}`}>
+            {'title' in step && step.title && <h2>{step.title}</h2>}
+            {'text' in step && step.text && <p>{step.text}</p>}
+            {step.type === 'part' && <p>{censer.partInfo[step.focusKey].description}</p>}
+          </article>
+        ))
+      }
+    </section>
+
+    <div class="sanctuary-frame">
+      <div class="sanctuary-viewport">
+        <div class="sanctuary-canvas">
+          <p class="sanctuary-hint">
+            Drag the censer to swing · drag background to turn · scroll to zoom · tap a part
+          </p>
+
+          <div class="view-controls" role="toolbar" aria-label="Censer and camera controls">
+            <button type="button" class="view-btn" data-view-action="zoom-out" title="Zoom out">−</button>
+            <button type="button" class="view-btn" data-view-action="zoom-in" title="Zoom in">+</button>
+            <button type="button" class="view-btn" data-view-action="swing" aria-pressed="false">Swing</button>
+            <button type="button" class="view-btn" data-view-action="still">Still</button>
+            <button type="button" class="view-btn" data-view-action="sound" aria-pressed="false">Bell sound</button>
+            <button type="button" class="view-btn" data-view-action="reset">Reset view</button>
+          </div>
+
+          <p class="sanctuary-baking" data-loading aria-live="polite">Preparing the censer…</p>
+          <div data-censer-stage class="sanctuary-stage" role="img" aria-label="Interactive 3D Coptic Censer"></div>
+        </div>
+      </div>
+
+      <aside class="slide-panel" data-lesson-panel aria-label="Lesson journey">
+        <div class="slide-panel-progress" data-progress-label aria-live="polite"></div>
+        <div class="slide-panel-body" data-panel-main></div>
+
+        <div class="slide-nav" data-slide-nav>
+          <button type="button" class="btn btn-ghost btn-sm" data-slide-prev>← Back</button>
+          <div class="slide-dots" data-slide-dots></div>
+          <button type="button" class="btn btn-sun btn-sm" data-slide-next>Next →</button>
+        </div>
+      </aside>
+    </div>
+
+    <p class="footnote">
+      Stylised 3D educational model based on traditional Coptic Orthodox censer symbolism. Shape,
+      cross openings, and bell placement vary between parish censers — ask Abouna or your Sunday
+      school servant to see your church’s censer up close.
+    </p>
+  </div>
+
+  <script src="../../scripts/censer-lesson.ts"></script>
+</MainLayout>

@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Discover the Coptic Censer",
+  "description": "Explore the Coptic censer (Ti shouri, Ϯϣⲟⲩⲣⲏ) in 3D — Saint Mary, the Holy Trinity chains, live coal, rising incense, and bells. Interactive Sunday school lesson with quiz.",
+  "url": "https://kids.coptic-world.com.au/lessons/censer",
+  "educationalLevel": "Sunday school",
+  "learningResourceType": "Interactive 3D lesson",
+  "inLanguage": "en-AU",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Coptic World Kids",
+    "url": "https://kids.coptic-world.com.au/"
+  }
+}

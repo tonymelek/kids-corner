@@ -14,6 +14,21 @@
         "Quiz"
       ],
       "section": "quiz"
+    },
+    {
+      "slug": "censer",
+      "id": "censer",
+      "title": "Discover the Coptic Censer",
+      "subtitle": "Swing and explore the golden censer (Ϯϣⲟⲩⲣⲏ) in 3D — Saint Mary, chains, coal, smoke, and bells.",
+      "kind": "interactive",
+      "duration": "10–15 min",
+      "status": "ready",
+      "tags": [
+        "Liturgy",
+        "3D",
+        "Quiz"
+      ],
+      "section": "quiz"
     }
   ]
 }

@@ -1,0 +1,196 @@
+{
+  "partInfo": {
+    "all": {
+      "category": "The Golden Censer",
+      "title": "Saint Mary, the golden censer",
+      "description": "The censer as a whole reminds us of Saint Mary, who carried our Lord Jesus Christ. In the Divine Liturgy, the Church calls her the golden censer — the gold points to her purity and greatness.",
+      "hint": "The censer reminds us of Saint Mary, who carried Jesus."
+    },
+    "bowl": {
+      "category": "Lower Bowl",
+      "title": "The womb of Saint Mary",
+      "description": "The rounded lower bowl holds the burning coal safely inside. It represents the womb of Saint Mary, where Christ's divinity was united with His humanity.",
+      "hint": "Jesus grew inside Saint Mary."
+    },
+    "dome": {
+      "category": "Upper Dome",
+      "title": "Heaven above",
+      "description": "The domed lid sits above the bowl with cross-shaped openings and a cross on top. It represents heaven, where our Lord reigns and where our prayers rise.",
+      "hint": "The top reminds us of heaven."
+    },
+    "coal": {
+      "category": "Coal & Fire",
+      "title": "Christ's humanity and divinity",
+      "description": "Inside the bowl, dark coal glows with bright fire. The coal represents Christ's humanity — He became a real human like us — and the fire represents His divinity, for He is truly God.",
+      "hint": "Coal = Jesus is truly human. Fire = Jesus is truly God."
+    },
+    "smoke": {
+      "category": "Incense & Smoke",
+      "title": "Sweet sacrifice and rising prayers",
+      "description": "Fragrant incense placed on the coal represents Christ's sacrifice, a sweet aroma offered for us. As the priest swings the censer, the rising smoke shows our prayers going up to God. Incense was offered in the Old Testament (Exodus 30:1–8), and Aaron carried a censer to make atonement for the people (Numbers 16:46) — a sign of God's presence, prayer, and purification.",
+      "hint": "Jesus offered Himself for us, and our prayers go up to God."
+    },
+    "chains": {
+      "category": "Three Chains",
+      "title": "The Holy Trinity, three in one",
+      "description": "Three outer chains carry the bowl — they stand for the Holy Trinity: Father, Son, and Holy Spirit. At the top they join together into one ring to show the oneness of God, while a central chain carries the domed lid.",
+      "hint": "Father, Son and Holy Spirit — three Persons, one God."
+    },
+    "bells": {
+      "category": "The Bells",
+      "title": "The twelve disciples",
+      "description": "As the priest swings the censer, the little bells chime softly through the church. They are often explained as the twelve disciples, and the Church calling the whole world to hear the good news. (Censers can differ in how many bells they have and where they sit.)",
+      "hint": "The bells remind us to share the good news."
+    }
+  },
+  "sacredFeatures": [
+    {
+      "key": "all",
+      "label": "Whole censer (Saint Mary)"
+    },
+    {
+      "key": "bowl",
+      "label": "Lower bowl"
+    },
+    {
+      "key": "dome",
+      "label": "Upper dome"
+    },
+    {
+      "key": "coal",
+      "label": "Coal & fire"
+    },
+    {
+      "key": "smoke",
+      "label": "Incense & rising smoke"
+    },
+    {
+      "key": "chains",
+      "label": "Three chains as one"
+    },
+    {
+      "key": "bells",
+      "label": "The bells"
+    }
+  ],
+  "journey": [
+    {
+      "id": "welcome",
+      "type": "welcome",
+      "title": "The Coptic censer (Ti shouri)",
+      "text": "The censer — called Ti shouri (Ϯϣⲟⲩⲣⲏ) in Coptic — is a metal vessel, usually brass or silver, shaped like a cup and hung on chains. Burning coal and fragrant incense sit inside, and the priest swings it so the sweet smoke spreads through the church. Explore every part in 3D as you follow the lesson!"
+    },
+    {
+      "id": "part-all",
+      "type": "part",
+      "focusKey": "all"
+    },
+    {
+      "id": "part-bowl",
+      "type": "part",
+      "focusKey": "bowl"
+    },
+    {
+      "id": "part-dome",
+      "type": "part",
+      "focusKey": "dome"
+    },
+    {
+      "id": "part-coal",
+      "type": "part",
+      "focusKey": "coal"
+    },
+    {
+      "id": "part-smoke",
+      "type": "part",
+      "focusKey": "smoke"
+    },
+    {
+      "id": "part-chains",
+      "type": "part",
+      "focusKey": "chains"
+    },
+    {
+      "id": "part-bells",
+      "type": "part",
+      "focusKey": "bells"
+    },
+    {
+      "id": "revision",
+      "type": "revision",
+      "title": "Quick revision",
+      "text": "All the sacred parts on one censer. Tap any part below to zoom in on the 3D model, or try swinging it with the bell sound on!"
+    },
+    {
+      "id": "practice",
+      "type": "practice",
+      "title": "Practice what you learned",
+      "text": "Answer a few questions — the 3D censer stays on screen in full view."
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q1",
+      "prompt": "Who does the whole censer remind us of?",
+      "choices": ["Saint Mary", "King David", "Moses"],
+      "answerIndex": 0,
+      "explain": "The Church calls Saint Mary the golden censer because she carried our Lord Jesus Christ."
+    },
+    {
+      "id": "q2",
+      "prompt": "Inside the bowl, what do the coal and the fire represent?",
+      "choices": [
+        "Day and night",
+        "Christ's humanity (coal) and divinity (fire)",
+        "The church doors and windows"
+      ],
+      "answerIndex": 1,
+      "explain": "The coal stands for Christ's humanity and the fire stands for His divinity — truly human and truly God."
+    },
+    {
+      "id": "q3",
+      "prompt": "What does the upper dome of the censer signify?",
+      "choices": ["The sea", "A mountain", "Heaven"],
+      "answerIndex": 2,
+      "explain": "The upper dome reminds us of heaven above."
+    },
+    {
+      "id": "q4",
+      "prompt": "What do the three outer chains joined together at the top represent?",
+      "choices": [
+        "The Holy Trinity — three Persons, one God",
+        "Three seasons of the year",
+        "The three wise men"
+      ],
+      "answerIndex": 0,
+      "explain": "The three chains stand for the Father, Son, and Holy Spirit, joined as one at the top to show their unity."
+    },
+    {
+      "id": "q5",
+      "prompt": "What does the rising incense smoke remind us of?",
+      "choices": [
+        "Clouds before rain",
+        "Our prayers going up to God",
+        "Cooking dinner"
+      ],
+      "answerIndex": 1,
+      "explain": "The rising fragrant smoke reminds us of our prayers going up to God, and the incense speaks of Christ's sweet sacrifice."
+    },
+    {
+      "id": "q6",
+      "prompt": "Who do the bells on the censer remind us of?",
+      "choices": [
+        "The twelve disciples sharing the good news",
+        "The twelve months",
+        "The animals on Noah's ark"
+      ],
+      "answerIndex": 0,
+      "explain": "The bells remind us of the twelve disciples and the Church calling the world to hear the good news."
+    }
+  ],
+  "seo": {
+    "title": "Discover the Coptic Censer | Coptic World Kids",
+    "description": "Explore the Coptic censer (Ti shouri, Ϯϣⲟⲩⲣⲏ) in 3D — Saint Mary, the Holy Trinity chains, live coal, rising incense, and bells. Interactive Sunday School lesson with quiz.",
+    "ogImage": "/favicon.svg"
+  }
+}

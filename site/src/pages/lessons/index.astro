@@ -7,14 +7,14 @@ import '../../styles/lessons.css'
 
 <MainLayout
   title="Lessons"
-  description="Interactive Sunday school lessons including the Coptic Orbana in 3D."
+  description="Interactive Sunday school lessons in 3D — explore the Coptic Orbana and the Coptic Censer."
   canonicalPath="/lessons"
   jsonLd={seo}
 >
   <div class="wrap">
     <header class="page-head">
       <h1>Lessons</h1>
-      <p class="muted">Interactive Sunday school activities — the Orbana 3D lesson is first; more are on the way.</p>
+      <p class="muted">Interactive Sunday school lessons in 3D — explore the Orbana and the Coptic Censer.</p>
     </header>
     <div class="lesson-hub">
       {
@@ -40,6 +40,50 @@ import '../../styles/lessons.css'
                 <ul class="lesson-feature-pills">
                   <li>Interactive</li>
                   <li>3D Orbana</li>
+                  <li>{lesson.duration}</li>
+                </ul>
+                <span class="btn btn-sun lesson-feature-play">Start lesson</span>
+              </div>
+            </a>
+          ) : lesson.status === 'ready' && lesson.slug === 'censer' ? (
+            <a class="card lesson-feature" href={`/lessons/${lesson.slug}`}>
+              <div class="lesson-feature-art lesson-feature-art--censer" aria-hidden="true">
+                <svg viewBox="0 0 240 240" width="220" height="220" fill="none">
+                  <defs>
+                    <linearGradient id="censer-gold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffe49e" />
+                      <stop offset="50%" stop-color="#e0b04e" />
+                      <stop offset="100%" stop-color="#a87624" />
+                    </linearGradient>
+                    <radialGradient id="censer-ember" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ff6b2b" stop-opacity="0.9" />
+                      <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="120" cy="30" r="9" stroke="url(#censer-gold)" stroke-width="4" />
+                  <path d="M120 39 L84 146 M120 39 L120 112 M120 39 L156 146" stroke="url(#censer-gold)" stroke-width="2.6" stroke-dasharray="4 4" />
+                  <circle cx="96" cy="96" r="5" fill="url(#censer-gold)" />
+                  <circle cx="144" cy="96" r="5" fill="url(#censer-gold)" />
+                  <circle cx="120" cy="82" r="5" fill="url(#censer-gold)" />
+                  <path d="M120 100 v18 M112 108 h16" stroke="url(#censer-gold)" stroke-width="4" stroke-linecap="round" />
+                  <path d="M84 146 C86 122 102 114 120 114 C138 114 154 122 156 146 Z" fill="url(#censer-gold)" />
+                  <ellipse cx="120" cy="154" rx="34" ry="8" fill="url(#censer-ember)" />
+                  <path d="M82 156 H158 C156 178 140 192 120 194 C100 192 84 178 82 156 Z" fill="url(#censer-gold)" />
+                  <path d="M112 194 H128 L138 212 H102 Z" fill="url(#censer-gold)" />
+                  <path d="M108 142 c-6-14 4-24 0-38 M132 142 c6-14 -4-24 0-38" stroke="#fff6e0" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <span class="lesson-feature-coptic coptic">Ϯϣⲟⲩⲣⲏ</span>
+              </div>
+              <div class="lesson-feature-body">
+                <p class="lesson-feature-status">
+                  <span class="lesson-feature-status-dot" aria-hidden="true"></span>
+                  Ready to start
+                </p>
+                <h2>{lesson.title}</h2>
+                <p class="muted">{lesson.subtitle}</p>
+                <ul class="lesson-feature-pills">
+                  <li>Interactive</li>
+                  <li>3D Censer</li>
                   <li>{lesson.duration}</li>
                 </ul>
                 <span class="btn btn-sun lesson-feature-play">Start lesson</span>

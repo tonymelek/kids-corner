@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Lessons · Coptic World Kids",
-  "description": "Interactive Sunday school lessons including the Coptic Orbana in 3D.",
+  "description": "Interactive Sunday school lessons in 3D — explore the Coptic Orbana and the Coptic Censer.",
   "url": "https://kids.coptic-world.com.au/lessons",
   "isPartOf": {
     "@type": "WebSite",

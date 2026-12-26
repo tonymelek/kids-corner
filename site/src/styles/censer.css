@@ -1,0 +1,79 @@
+@import './orbana.css';
+
+#censer-lesson .sanctuary-frame {
+  background: #101930;
+}
+
+#censer-lesson .sanctuary-viewport {
+  background: #182647;
+}
+
+#censer-lesson .sanctuary-canvas {
+  background:
+    radial-gradient(ellipse at 50% 34%, #2d4678 0%, #1a2a4c 56%, #101930 100%);
+}
+
+[data-theme='evening'] #censer-lesson .sanctuary-canvas {
+  background:
+    radial-gradient(ellipse at 50% 34%, #273c6b 0%, #15213e 58%, #0d1428 100%);
+}
+
+#censer-lesson .sanctuary-stage {
+  cursor: grab;
+}
+
+#censer-lesson .sanctuary-stage:active {
+  cursor: grabbing;
+}
+
+#censer-lesson .sanctuary-baking {
+  color: rgba(255, 241, 208, 0.9);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(24, 38, 71, 0.58),
+    rgba(16, 25, 48, 0.85)
+  );
+}
+
+#censer-lesson .sanctuary-hint {
+  background: rgba(16, 25, 48, 0.72);
+  color: rgba(255, 243, 214, 0.88);
+  border: 1px solid rgba(255, 226, 154, 0.22);
+}
+
+#censer-lesson .view-controls .view-btn {
+  border: 1px solid rgba(255, 226, 154, 0.35);
+  background: rgba(16, 25, 48, 0.78);
+  color: #fff6e0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+#censer-lesson .view-controls .view-btn:hover:not(:disabled) {
+  background: rgba(34, 54, 98, 0.92);
+  border-color: rgba(255, 200, 61, 0.65);
+}
+
+#censer-lesson .view-controls .view-btn[aria-pressed='true'] {
+  background: var(--sun);
+  color: #22304a;
+  border-color: #d99e12;
+}
+
+#censer-lesson .view-controls .view-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#censer-lesson .coptic-inline {
+  font-family: var(--font-coptic);
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+
+#censer-lesson .quiz-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

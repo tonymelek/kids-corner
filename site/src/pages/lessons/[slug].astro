@@ -7,7 +7,7 @@ import '../../styles/orbana.css'
 
 export function getStaticPaths() {
   return lessonsIndex.lessons
-    .filter((l) => l.status === 'ready')
+    .filter((l) => l.status === 'ready' && l.slug === 'orbana')
     .map((l) => ({ params: { slug: l.slug } }))
 }
 
