@@ -1,0 +1,134 @@
+.lesson-hub {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card.lesson-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.card.lesson-feature:hover {
+  transform: translateY(-2px);
+}
+
+.lesson-feature-art {
+  display: none;
+  min-height: 280px;
+  background: #16110d;
+  border-right: 3px solid var(--line);
+}
+
+.lesson-feature-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lesson-feature-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 28px 32px;
+}
+
+.lesson-feature-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  width: fit-content;
+  color: var(--palm-deep);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lesson-feature-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--palm);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--palm) 22%, transparent);
+}
+
+.lesson-feature-body h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.lesson-feature-body .muted {
+  margin: 0;
+  max-width: 36ch;
+  line-height: 1.5;
+}
+
+.lesson-feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-feature-pills li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.lesson-feature-play {
+  width: fit-content;
+  margin-top: 4px;
+  pointer-events: none;
+}
+
+.lesson-feature:hover .lesson-feature-play {
+  transform: translateY(-2px);
+}
+
+.lesson-feature:active .lesson-feature-play {
+  transform: translateY(4px);
+  box-shadow: var(--shadow-press);
+}
+
+@media (max-width: 860px) {
+  .lesson-feature-body {
+    padding: 22px 20px 24px;
+  }
+}
+
+@media (min-width: 861px) {
+  .card.lesson-feature {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .lesson-feature-art {
+    display: block;
+  }
+}
+
+[data-theme='evening'] .lesson-feature-art {
+  background: #16110d;
+  border-right-color: var(--line);
+}
+
+[data-theme='evening'] .lesson-feature-pills li {
+  background: var(--surface-2);
+}

@@ -83,6 +83,202 @@
       "name": "Mark",
       "about": "Mark wrote one of the Gospels so everyone could hear the good news of Jesus. In our videos, Abouna Mark helps children learn about faith and the Church.",
       "image": "/images/characters/mark.webp"
+    },
+    {
+      "word": "ABRAHAM",
+      "clue": "God promised him a family as many as the stars in the sky.",
+      "name": "Abraham",
+      "about": "Abraham trusted God and set out on a big journey to a new land. God promised to bless his family like the twinkling stars in the night sky.",
+      "image": "/images/characters/abraham.webp"
+    },
+    {
+      "word": "SARAH",
+      "clue": "She laughed with joy when God promised her a baby son.",
+      "name": "Sarah",
+      "about": "Sarah was Abraham's wife who waited many years for a child. God kept his promise and filled her home with laughter when baby Isaac was born.",
+      "image": "/images/characters/sarah.webp"
+    },
+    {
+      "word": "ISAAC",
+      "clue": "The promised son of Abraham and Sarah.",
+      "name": "Isaac",
+      "about": "Isaac's name means laughter because he brought so much joy to his parents. He trusted his father and grew up to be a peaceful shepherd of God's promise.",
+      "image": "/images/characters/isaac.webp"
+    },
+    {
+      "word": "JACOB",
+      "clue": "He dreamed of a glowing ladder reaching up to heaven.",
+      "name": "Jacob",
+      "about": "Jacob saw a dream of angels climbing a ladder between earth and heaven. God later gave him a new name — Israel — and blessed his large family.",
+      "image": "/images/characters/jacob.webp"
+    },
+    {
+      "word": "ESAU",
+      "clue": "Jacob's twin brother who was a skilled hunter.",
+      "name": "Esau",
+      "about": "Esau loved hunting outdoors and traded his birthright for a bowl of red lentil stew. Years later, he forgave Jacob and welcomed him with a big hug.",
+      "image": "/images/characters/esau.webp"
+    },
+    {
+      "word": "AARON",
+      "clue": "Moses' brother who became the first High Priest.",
+      "name": "Aaron",
+      "about": "Aaron spoke alongside Moses and wore special priestly robes with twelve bright gemstones. God made his wooden staff bloom with white almond flowers.",
+      "image": "/images/characters/aaron.webp"
+    },
+    {
+      "word": "MIRIAM",
+      "clue": "Moses' sister who played a tambourine in praise by the Red Sea.",
+      "name": "Miriam",
+      "about": "Miriam watched over baby Moses by the river when he was tiny. Later, she led the women in joyful singing and dancing with tambourines to thank God.",
+      "image": "/images/characters/miriam.webp"
+    },
+    {
+      "word": "JOSHUA",
+      "clue": "He led God's people around Jericho blowing trumpets.",
+      "name": "Joshua",
+      "about": "Joshua was a brave leader who trusted God after Moses. He led the people around the city of Jericho, and the walls tumbled down when the trumpets sounded.",
+      "image": "/images/characters/joshua.webp"
+    },
+    {
+      "word": "CALEB",
+      "clue": "A brave explorer who carried back huge grapes from the Promised Land.",
+      "name": "Caleb",
+      "about": "Caleb trusted that God would help his people enter the Promised Land. Even when others felt afraid, Caleb stayed hopeful and strong in faith.",
+      "image": "/images/characters/caleb.webp"
+    },
+    {
+      "word": "SAMSON",
+      "clue": "God gave him great strength connected to his long hair.",
+      "name": "Samson",
+      "about": "Samson was a judge blessed with amazing strength when he followed God. Even after making mistakes, he prayed and God gave him strength one more time.",
+      "image": "/images/characters/samson.webp"
+    },
+    {
+      "word": "GIDEON",
+      "clue": "He led a small team with trumpets, clay jars, and torches.",
+      "name": "Gideon",
+      "about": "Gideon felt small and nervous, yet God called him a mighty helper. With only three hundred faithful friends, trumpets, and glowing torches, God brought victory.",
+      "image": "/images/characters/gideon.webp"
+    },
+    {
+      "word": "ELIJAH",
+      "clue": "God sent ravens to bring this prophet bread.",
+      "name": "Elijah",
+      "about": "Elijah was a brave prophet who prayed faithfully to God. When he was hungry in the wilderness, God sent kind ravens with bread and cared for him.",
+      "image": "/images/characters/elijah.webp"
+    },
+    {
+      "word": "ELISHA",
+      "clue": "Elijah's student who helped a widow with a jar of oil.",
+      "name": "Elisha",
+      "about": "Elisha followed Elijah and received a double portion of God's spirit. He helped people in need, including filling a poor widow's jars with oil.",
+      "image": "/images/characters/elisha.webp"
+    },
+    {
+      "word": "SOLOMON",
+      "clue": "The wise king who built the first Temple in Jerusalem.",
+      "name": "Solomon",
+      "about": "When God asked Solomon what he wanted most, Solomon asked for wisdom. He wrote wise proverbs and built a shining Temple for praying to God.",
+      "image": "/images/characters/solomon.webp"
+    },
+    {
+      "word": "JOB",
+      "clue": "A patient man who kept thanking God during hard times.",
+      "name": "Job",
+      "about": "Job went through very sad days, yet he never stopped trusting God. At the end of his story, God blessed him with peace, health, and double what he had before.",
+      "image": "/images/characters/job.webp"
+    },
+    {
+      "word": "ISAIAH",
+      "clue": "A great prophet who wrote about the coming of Jesus.",
+      "name": "Isaiah",
+      "about": "Isaiah listened closely to God and shared messages of hope and peace. Many centuries early, he wrote about the Savior who would come to save the world.",
+      "image": "/images/characters/isaiah.webp"
+    },
+    {
+      "word": "NEHEMIAH",
+      "clue": "He prayed and led people to rebuild Jerusalem's wall.",
+      "name": "Nehemiah",
+      "about": "Nehemiah cared deeply about his city and prayed before taking action. He encouraged families to work side by side until Jerusalem's broken wall stood strong again.",
+      "image": "/images/characters/nehemiah.webp"
+    },
+    {
+      "word": "JOHN THE BAPTIST",
+      "clue": "He wore camel hair and baptized Jesus in the Jordan River.",
+      "name": "John the Baptist",
+      "about": "John the Baptist prepared people's hearts to welcome Jesus. He lived simply in the desert and baptized crowds in the Jordan River.",
+      "image": "/images/characters/john-the-baptist.webp"
+    },
+    {
+      "word": "ANDREW",
+      "clue": "Peter's brother who brought the boy with loaves and fish to Jesus.",
+      "name": "Andrew",
+      "about": "Andrew was a fisherman who loved introducing others to Jesus. He brought both his brother Peter and the boy carrying five loaves and two fish.",
+      "image": "/images/characters/andrew.webp"
+    },
+    {
+      "word": "MATTHEW",
+      "clue": "The tax collector who left his desk to write a Gospel.",
+      "name": "Matthew",
+      "about": "Matthew left his old job the moment Jesus invited him to follow. He wrote the first Gospel and is often pictured with a gentle winged angel.",
+      "image": "/images/characters/matthew.webp"
+    },
+    {
+      "word": "LUKE",
+      "clue": "A kind doctor and painter who wrote a Gospel.",
+      "name": "Luke",
+      "about": "Luke was a doctor who cared for the sick and wrote carefully about Jesus' life and parables. Tradition also remembers him painting icons, with a winged ox as his symbol.",
+      "image": "/images/characters/luke.webp"
+    },
+    {
+      "word": "JOHN",
+      "clue": "The young Apostle known for love, pictured with an eagle.",
+      "name": "John",
+      "about": "John stayed close to Jesus and wrote a Gospel filled with stories of God's love. In church art, a soaring eagle stands beside him.",
+      "image": "/images/characters/john.webp"
+    },
+    {
+      "word": "PAUL",
+      "clue": "A missionary who wrote many letters to early churches.",
+      "name": "Paul",
+      "about": "Paul met Jesus on the road to Damascus and spent his life sharing the good news everywhere. Many letters he wrote are part of our New Testament.",
+      "image": "/images/characters/paul.webp"
+    },
+    {
+      "word": "STEPHEN",
+      "clue": "The first deacon who served others with a joyful heart.",
+      "name": "Stephen",
+      "about": "Stephen was chosen as a deacon to care for widows and the poor. He spoke bravely about Jesus and prayed with a loving, forgiving heart.",
+      "image": "/images/characters/stephen.webp"
+    },
+    {
+      "word": "ZACCHAEUS",
+      "clue": "A short man who climbed a sycamore tree to see Jesus.",
+      "name": "Zacchaeus",
+      "about": "Zacchaeus wanted so much to see Jesus that he climbed right up a leafy sycamore tree. Jesus called him by name, visited his home, and changed his heart.",
+      "image": "/images/characters/zacchaeus.webp"
+    },
+    {
+      "word": "LAZARUS",
+      "clue": "Jesus' friend whom Jesus called back to life.",
+      "name": "Lazarus",
+      "about": "Lazarus was the brother of Mary and Martha and a dear friend of Jesus. Jesus called him by name and raised him back to life to everyone's joy.",
+      "image": "/images/characters/lazarus.webp"
+    },
+    {
+      "word": "MARTHA",
+      "clue": "Lazarus' sister who warmly welcomed Jesus into her home.",
+      "name": "Martha",
+      "about": "Martha loved serving guests and making her home welcoming for Jesus and his friends. She also shared strong faith in Jesus as the Son of God.",
+      "image": "/images/characters/martha.webp"
+    },
+    {
+      "word": "MARY MAGDALENE",
+      "clue": "A faithful woman who carried sweet ointment to Jesus' tomb.",
+      "name": "Mary Magdalene",
+      "about": "Mary Magdalene loved Jesus deeply and came early on Easter morning with sweet myrrh. She was the first to share the joyful news that Jesus is risen!",
+      "image": "/images/characters/mary-magdalene.webp"
     }
   ]
 }

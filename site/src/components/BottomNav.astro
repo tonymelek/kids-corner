@@ -1,4 +1,5 @@
 ---
+import NavIcon from './NavIcon.astro'
 import { primaryNav, navCurrent } from '../lib/nav'
 
 const path = Astro.url.pathname
@@ -8,7 +9,9 @@ const path = Astro.url.pathname
   <ul class="bottom-nav-list">
     <li>
       <a href="/" aria-current={navCurrent(path, '/')}>
-        <span class="bottom-icon" aria-hidden="true">🏠</span>
+        <span class="nav-icon" aria-hidden="true">
+          <NavIcon name="home" />
+        </span>
         <span>Home</span>
       </a>
     </li>
@@ -16,8 +19,8 @@ const path = Astro.url.pathname
       primaryNav.map((item) => (
         <li>
           <a href={item.href} aria-current={navCurrent(path, item.href)}>
-            <span class="bottom-icon" aria-hidden="true">
-              {item.icon}
+            <span class="nav-icon" aria-hidden="true">
+              <NavIcon name={item.iconName} />
             </span>
             <span>{item.mobileLabel}</span>
           </a>

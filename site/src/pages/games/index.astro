@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro'
 import seo from '@data/seo/games.json'
+import '../../styles/games.css'
 ---
 
 <MainLayout
@@ -15,10 +16,36 @@ import seo from '@data/seo/games.json'
       <p class="muted">Gentle word games — no timers, no pressure.</p>
     </header>
     <div class="game-hub">
-      <a class="card game-card" href="/games/guess-the-word">
-        <p class="badge">Word game</p>
-        <h3>Guess the Word</h3>
-        <p class="muted">Guess Bible names from gentle clues — six candles.</p>
+      <a class="card game-feature" href="/games/guess-the-word">
+        <div class="game-feature-art">
+          <img
+            src="/images/games/guess-the-word.webp"
+            alt=""
+            width="884"
+            height="843"
+            decoding="async"
+          />
+        </div>
+        <div class="game-feature-body">
+          <p class="game-feature-status">
+            <span class="game-feature-status-dot" aria-hidden="true"></span>
+            Ready to play
+          </p>
+          <h2>Guess the Word</h2>
+          <p class="muted">
+            Guess a Bible name one letter at a time. You have six glowing candles to guide you —
+            no countdown clock, just calm discovery.
+          </p>
+          <ul class="game-feature-pills">
+            <li>Ages 6+</li>
+            <li>No timer</li>
+            <li>6 candles</li>
+          </ul>
+          <span class="btn btn-sun game-feature-play">
+            <span aria-hidden="true">▶</span>
+            Play Now
+          </span>
+        </div>
       </a>
     </div>
   </div>

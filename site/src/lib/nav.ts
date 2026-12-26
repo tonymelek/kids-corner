@@ -1,10 +1,20 @@
 /** Sections with real content — hide Colour etc. until pages are ready. */
 
+export type NavIconName =
+  | 'home'
+  | 'watch'
+  | 'lessons'
+  | 'games'
+  | 'about'
+  | 'contact'
+  | 'privacy'
+
 export type NavItem = {
   href: string
   label: string
   mobileLabel: string
   icon: string
+  iconName: NavIconName
   dotColor: string
 }
 
@@ -15,6 +25,7 @@ export const infoNav: NavItem[] = [
     label: 'About',
     mobileLabel: 'About',
     icon: '✨',
+    iconName: 'about',
     dotColor: 'var(--grape)',
   },
   {
@@ -22,6 +33,7 @@ export const infoNav: NavItem[] = [
     label: 'Contact',
     mobileLabel: 'Contact',
     icon: '💌',
+    iconName: 'contact',
     dotColor: 'var(--berry)',
   },
 ]
@@ -33,6 +45,7 @@ export const privacyNav: NavItem = {
   label: 'Privacy',
   mobileLabel: 'Privacy',
   icon: '🛡️',
+  iconName: 'privacy',
   dotColor: 'var(--nile-deep)',
 }
 
@@ -42,6 +55,7 @@ export const primaryNav: NavItem[] = [
     label: 'Watch',
     mobileLabel: 'Watch',
     icon: '▶️',
+    iconName: 'watch',
     dotColor: 'var(--nile-deep)',
   },
   {
@@ -49,6 +63,7 @@ export const primaryNav: NavItem[] = [
     label: 'Lessons',
     mobileLabel: 'Lessons',
     icon: '📖',
+    iconName: 'lessons',
     dotColor: 'var(--sun)',
   },
   {
@@ -56,6 +71,7 @@ export const primaryNav: NavItem[] = [
     label: 'Games',
     mobileLabel: 'Games',
     icon: '🎮',
+    iconName: 'games',
     dotColor: 'var(--palm)',
   },
 ]

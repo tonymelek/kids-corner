@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro'
+import NavIcon from './NavIcon.astro'
 import { primaryNav, infoNav, headerInfoNav, navCurrent, privacyNav } from '../lib/nav'
 
 const path = Astro.url.pathname
@@ -19,7 +20,9 @@ const path = Astro.url.pathname
       {
         primaryNav.map((item) => (
           <a class="nav-link" href={item.href} aria-current={navCurrent(path, item.href)}>
-            <span class="nav-dot" style={`background: ${item.dotColor}`}></span>
+            <span class="nav-icon">
+              <NavIcon name={item.iconName} />
+            </span>
             {item.label}
           </a>
         ))
@@ -32,7 +35,9 @@ const path = Astro.url.pathname
             href={item.href}
             aria-current={navCurrent(path, item.href)}
           >
-            <span class="nav-dot" style={`background: ${item.dotColor}`}></span>
+            <span class="nav-icon">
+              <NavIcon name={item.iconName} />
+            </span>
             {item.label}
           </a>
         ))
@@ -62,7 +67,9 @@ const path = Astro.url.pathname
       {
         primaryNav.map((item) => (
           <a class="drawer-link" href={item.href} aria-current={navCurrent(path, item.href)}>
-            <span aria-hidden="true">{item.icon}</span>
+            <span class="nav-icon" aria-hidden="true">
+              <NavIcon name={item.iconName} />
+            </span>
             {item.label}
           </a>
         ))
@@ -73,7 +80,9 @@ const path = Astro.url.pathname
       {
         [...infoNav, privacyNav].map((item) => (
           <a class="drawer-link drawer-link--info" href={item.href} aria-current={navCurrent(path, item.href)}>
-            <span aria-hidden="true">{item.icon}</span>
+            <span class="nav-icon" aria-hidden="true">
+              <NavIcon name={item.iconName} />
+            </span>
             {item.label}
           </a>
         ))
