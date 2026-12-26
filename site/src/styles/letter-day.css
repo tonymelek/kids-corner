@@ -159,6 +159,8 @@
   font-size: 1.25rem;
   line-height: 1;
   color: var(--mango);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .letter-day-pad-toggle {

@@ -1,45 +1,19 @@
 ---
 import copticLetters from '@data/coptic/letters.json'
 import type { CopticLetter } from '../lib/coptic/letterDay.ts'
-import {
-  formatLetterSound,
-  letterCategory,
-  letterOfDayIndex,
-  letterSoundHint,
-  letterSpeakText,
-  wordSpeakText,
-  wordTranslit,
-} from '../lib/coptic/letterDay.ts'
+import { letterOfDayIndex, toLetterDayView } from '../lib/coptic/letterDay.ts'
 import '../styles/letter-day.css'
 
-const letters = copticLetters as CopticLetter[]
-const index = letterOfDayIndex()
-const letter = letters[index]
-const lower = letter.lowercase
-const sound = formatLetterSound(letter.sound)
-const hintWord = letterSoundHint(letter.sound)
-const speakText = letterSpeakText(letter)
-const category = letterCategory(letter.name)
-
-const payload = {
-  name: letter.name,
-  speakText,
-  words: letter.words.map((w) => {
-    const translit = wordTranslit(w)
-    return {
-      speak: translit || wordSpeakText(w),
-    }
-  }),
-}
-
-const highlightChars = new Set([letter.letter, lower])
+const letters = (copticLetters as CopticLetter[]).map(toLetterDayView)
+const letter = letters[letterOfDayIndex(new Date(), letters.length)] ?? letters[0]
+const highlightChars = new Set([letter.letter, letter.lowercase])
 ---
 
 <section class="section wrap letter-day-section" aria-labelledby="letter-day-heading">
   <h2 id="letter-day-heading">Coptic letter of the day</h2>
 
-  <div class="letter-day-root card letter-day-panel" data-payload={JSON.stringify(payload)}>
-    <span class="letter-day-watermark coptic" lang="cop" aria-hidden="true">
+  <div class="letter-day-root card letter-day-panel" data-catalog={JSON.stringify(letters)}>
+    <span class="letter-day-watermark coptic" lang="cop" aria-hidden="true" data-letter-watermark>
       {letter.letter}
     </span>
 
@@ -61,9 +35,9 @@ const highlightChars = new Set([letter.letter, lower])
             </button>
             <div class="letter-day-lower-badge" title="Lowercase form">
               <span>lower</span>
-              <span class="coptic" lang="cop">{lower}</span>
+              <span class="coptic" lang="cop" data-letter-lower>{letter.lowercase}</span>
             </div>
-            <p class="letter-day-glyph-main coptic" lang="cop">{letter.letter}</p>
+            <p class="letter-day-glyph-main coptic" lang="cop" data-letter-glyph>{letter.letter}</p>
           </div>
         </div>
         <button type="button" class="btn btn-sun letter-day-pad-toggle" data-pad-toggle>
@@ -73,53 +47,47 @@ const highlightChars = new Set([letter.letter, lower])
 
       <div class="letter-day-details">
         <div class="letter-day-name-row">
-          <h3 class="letter-day-name">{letter.name}</h3>
-          <span class="letter-day-pill">{category}</span>
+          <h3 class="letter-day-name" data-letter-name>{letter.name}</h3>
+          <span class="letter-day-pill" data-letter-category>{letter.category}</span>
         </div>
 
         <div class="letter-day-sound-row">
           <span>
             Sounds like{' '}
-            <strong class="letter-day-sound-chip">&ldquo;{sound}&rdquo;</strong>
+            <strong class="letter-day-sound-chip" data-letter-sound>&ldquo;{letter.sound}&rdquo;</strong>
           </span>
           <span class="letter-day-sound-hint">
-            (as in <strong>{hintWord}</strong>)
+            (as in <strong data-letter-hint>{letter.hint}</strong>)
           </span>
         </div>
 
         <hr class="letter-day-divider" />
 
-        {letter.words.length > 0 && (
-          <div class="letter-day-examples">
-            <h4 class="letter-day-examples-title">Examples</h4>
-            <ul class="letter-day-example-list">
-              {letter.words.map((entry) => {
-                const translit = wordTranslit(entry)
-                return (
-                <li class="letter-day-example-item">
-                  <div class="letter-day-example-line">
-                    <span class="letter-day-example-word" lang="cop">
-                      {[...entry.word].map((ch) =>
-                        highlightChars.has(ch) ? (
-                          <span class="letter-day-word-mark">{ch}</span>
-                        ) : (
-                          ch
-                        ),
-                      )}
-                    </span>
-                    {translit && (
-                      <span class="letter-day-example-translit">({translit})</span>
+        <div class="letter-day-examples" data-letter-examples hidden={letter.words.length === 0}>
+          <h4 class="letter-day-examples-title">Examples</h4>
+          <ul class="letter-day-example-list" data-letter-example-list>
+            {letter.words.map((entry) => (
+              <li class="letter-day-example-item">
+                <div class="letter-day-example-line">
+                  <span class="letter-day-example-word" lang="cop">
+                    {[...entry.word].map((ch) =>
+                      highlightChars.has(ch) ? (
+                        <span class="letter-day-word-mark">{ch}</span>
+                      ) : (
+                        ch
+                      ),
                     )}
-                    <span class="letter-day-example-arrow" aria-hidden="true">--&gt;</span>
-                    <span class="letter-day-example-meaning">{entry.meaning}</span>
-                  </div>
-                </li>
-                )
-              })}
-            </ul>
-          </div>
-        )}
-
+                  </span>
+                  {entry.translit && (
+                    <span class="letter-day-example-translit">({entry.translit})</span>
+                  )}
+                  <span class="letter-day-example-arrow" aria-hidden="true">--&gt;</span>
+                  <span class="letter-day-example-meaning">{entry.meaning}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -128,7 +96,7 @@ const highlightChars = new Set([letter.letter, lower])
         <div>
           <h4 class="letter-day-pad-title">
             <span class="letter-day-pad-title-dot" aria-hidden="true"></span>
-            Try writing {letter.name}
+            Try writing <span data-letter-pad-name>{letter.name}</span>
           </h4>
           <p class="letter-day-pad-hint">
             Trace over the faint guide letter with your mouse or finger.
@@ -145,10 +113,44 @@ const highlightChars = new Set([letter.letter, lower])
         </div>
         <div class="letter-day-canvas-guide-line letter-day-canvas-guide-line--mid" aria-hidden="true"></div>
         <div class="letter-day-canvas-guide-line letter-day-canvas-guide-line--base" aria-hidden="true"></div>
-        <canvas class="letter-day-canvas" data-trace-canvas aria-label={`Trace the letter ${letter.name}`}></canvas>
+        <canvas
+          class="letter-day-canvas"
+          data-trace-canvas
+          aria-label={`Trace the letter ${letter.name}`}
+        ></canvas>
       </div>
     </section>
   </div>
+
+  <script is:inline>
+    (function () {
+      var root = document.querySelector('.letter-day-root')
+      if (!root) return
+      try {
+        var catalog = JSON.parse(root.getAttribute('data-catalog') || '[]')
+        if (!catalog.length) return
+        var letter = catalog[(new Date().getDate() - 1) % catalog.length]
+        if (!letter) return
+        var set = function (sel, val) {
+          var el = root.querySelector(sel)
+          if (el) el.textContent = val
+        }
+        set('[data-letter-watermark]', letter.letter)
+        set('[data-letter-glyph]', letter.letter)
+        set('[data-letter-lower]', letter.lowercase)
+        set('[data-letter-name]', letter.name)
+        set('[data-letter-category]', letter.category)
+        set('[data-letter-sound]', '\u201c' + letter.sound + '\u201d')
+        set('[data-letter-hint]', letter.hint)
+        set('[data-letter-pad-name]', letter.name)
+        set('[data-canvas-guide]', letter.letter)
+        var speakBtn = root.querySelector('[data-speak-letter]')
+        if (speakBtn) speakBtn.setAttribute('aria-label', 'Listen to ' + letter.name)
+        var canvas = root.querySelector('[data-trace-canvas]')
+        if (canvas) canvas.setAttribute('aria-label', 'Trace the letter ' + letter.name)
+      } catch (e) {}
+    })()
+  </script>
 
   <script>
     import { bootLetterDay } from '../scripts/letter-day.ts'

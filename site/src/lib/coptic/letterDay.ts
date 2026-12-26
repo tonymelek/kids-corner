@@ -87,6 +87,46 @@ export function wordSpeakText(entry: CopticWord): string {
   return translit || entry.meaning.replace(/\s*\([^)]*\)/, '').split(',')[0].trim()
 }
 
-export function letterOfDayIndex(date = new Date()): number {
-  return date.getDate() - 1
+export type LetterDayWordView = {
+  word: string
+  meaning: string
+  translit: string
+  speak: string
+}
+
+export type LetterDayView = {
+  letter: string
+  lowercase: string
+  name: string
+  category: 'Vowel' | 'Consonant'
+  sound: string
+  hint: string
+  speakText: string
+  words: LetterDayWordView[]
+}
+
+export function toLetterDayView(letter: CopticLetter): LetterDayView {
+  return {
+    letter: letter.letter,
+    lowercase: letter.lowercase,
+    name: letter.name,
+    category: letterCategory(letter.name),
+    sound: formatLetterSound(letter.sound),
+    hint: letterSoundHint(letter.sound),
+    speakText: letterSpeakText(letter),
+    words: letter.words.map((entry) => {
+      const translit = wordTranslit(entry)
+      return {
+        word: entry.word,
+        meaning: entry.meaning,
+        translit,
+        speak: translit || wordSpeakText(entry),
+      }
+    }),
+  }
+}
+
+export function letterOfDayIndex(date = new Date(), total = 31): number {
+  if (total <= 0) return 0
+  return (date.getDate() - 1) % total
 }

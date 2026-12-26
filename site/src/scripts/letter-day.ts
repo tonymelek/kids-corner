@@ -1,3 +1,5 @@
+import { letterOfDayIndex, type LetterDayView } from '../lib/coptic/letterDay.ts'
+
 type Payload = {
   name: string
   speakText: string
@@ -127,16 +129,109 @@ function setPadOpen(open: boolean) {
   else clearCanvas()
 }
 
+function setText(selector: string, value: string) {
+  const el = root.querySelector(selector)
+  if (el) el.textContent = value
+}
+
+function renderExamples(letter: LetterDayView) {
+  const wrap = root.querySelector<HTMLElement>('[data-letter-examples]')
+  const list = root.querySelector<HTMLElement>('[data-letter-example-list]')
+  if (!wrap || !list) return
+
+  wrap.hidden = letter.words.length === 0
+  list.replaceChildren()
+
+  const marks = new Set([letter.letter, letter.lowercase])
+  for (const entry of letter.words) {
+    const item = document.createElement('li')
+    item.className = 'letter-day-example-item'
+
+    const line = document.createElement('div')
+    line.className = 'letter-day-example-line'
+
+    const word = document.createElement('span')
+    word.className = 'letter-day-example-word'
+    word.lang = 'cop'
+    for (const ch of entry.word) {
+      if (marks.has(ch)) {
+        const mark = document.createElement('span')
+        mark.className = 'letter-day-word-mark'
+        mark.textContent = ch
+        word.appendChild(mark)
+      } else {
+        word.appendChild(document.createTextNode(ch))
+      }
+    }
+    line.appendChild(word)
+
+    if (entry.translit) {
+      const translit = document.createElement('span')
+      translit.className = 'letter-day-example-translit'
+      translit.textContent = `(${entry.translit})`
+      line.appendChild(translit)
+    }
+
+    const arrow = document.createElement('span')
+    arrow.className = 'letter-day-example-arrow'
+    arrow.setAttribute('aria-hidden', 'true')
+    arrow.textContent = '-->'
+    line.appendChild(arrow)
+
+    const meaning = document.createElement('span')
+    meaning.className = 'letter-day-example-meaning'
+    meaning.textContent = entry.meaning
+    line.appendChild(meaning)
+
+    item.appendChild(line)
+    list.appendChild(item)
+  }
+}
+
+function applyLetter(letter: LetterDayView) {
+  payload = {
+    name: letter.name,
+    speakText: letter.speakText,
+    words: letter.words.map((entry) => ({ speak: entry.speak })),
+  }
+
+  setText('[data-letter-watermark]', letter.letter)
+  setText('[data-letter-glyph]', letter.letter)
+  setText('[data-letter-lower]', letter.lowercase)
+  setText('[data-letter-name]', letter.name)
+  setText('[data-letter-category]', letter.category)
+  setText('[data-letter-sound]', `“${letter.sound}”`)
+  setText('[data-letter-hint]', letter.hint)
+  setText('[data-letter-pad-name]', letter.name)
+  setText('[data-canvas-guide]', letter.letter)
+
+  const speakBtn = root.querySelector('[data-speak-letter]')
+  if (speakBtn) speakBtn.setAttribute('aria-label', `Listen to ${letter.name}`)
+
+  const canvas = root.querySelector('[data-trace-canvas]')
+  if (canvas) canvas.setAttribute('aria-label', `Trace the letter ${letter.name}`)
+
+  renderExamples(letter)
+}
+
+function applyLetterOfDay() {
+  const raw = root.getAttribute('data-catalog')
+  if (!raw) return false
+  try {
+    const catalog = JSON.parse(raw) as LetterDayView[]
+    const letter = catalog[letterOfDayIndex(new Date(), catalog.length)]
+    if (!letter) return false
+    applyLetter(letter)
+    return true
+  } catch {
+    return false
+  }
+}
+
 export function bootLetterDay(el: HTMLElement | null) {
   if (!el) return
   root = el
-  const raw = el.getAttribute('data-payload')
-  if (!raw) return
-  try {
-    payload = JSON.parse(raw) as Payload
-  } catch {
-    return
-  }
+  if (!applyLetterOfDay()) return
 
   root.querySelector('[data-speak-letter]')?.addEventListener('click', (e) => {
     speak(payload.speakText, e.currentTarget as HTMLElement)
