@@ -39,6 +39,7 @@ export type CenserSceneApi = {
   focusKey: (key: CenserPartKey) => void
   zoom: (dir: 1 | -1) => void
   resetView: () => void
+  applyHeroPose: () => void
   toggleSwing: () => boolean
   stopSwing: () => void
   toggleSound: () => boolean
@@ -486,7 +487,7 @@ export function createCenserScene(
   }
 
   function target(): Vector3 {
-    if (focus === 'all') return V(0, 0, 0)
+    if (focus === 'all') return V(0, -0.38, 0)
     if (focus === 'chains') return pivot.localToWorld(V(0, -1.9, 0))
     if (focus === 'bells') {
       return chains[0].bells[1].getWorldPosition(V()).add(V(0, -0.2, 0))
@@ -700,6 +701,18 @@ export function createCenserScene(
       yaw = 0.5
       pitch = 0.12
       distTo = FOCUS_DIST.all
+    },
+    applyHeroPose() {
+      stopSwingInternal()
+      focus = 'all'
+      yaw = 0.44
+      pitch = 0.13
+      dist = distTo = 13.1
+      look.set(0, -0.38, 0)
+      ax = 0.09
+      az = 0.04
+      vx = 0
+      vz = 0
     },
     toggleSwing() {
       if (!swinging) wideView()

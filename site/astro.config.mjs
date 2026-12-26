@@ -26,7 +26,7 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && !page.includes('/dev/'),
       namespaces: { news: false, xhtml: false, image: false, video: false },
       serialize(item) {
         if (siteContentLastmod) return { ...item, lastmod: siteContentLastmod }

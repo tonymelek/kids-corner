@@ -26,21 +26,6 @@
   border-right: 3px solid var(--line);
 }
 
-.lesson-feature-art--censer {
-  background: radial-gradient(ellipse at 50% 36%, #2d4678 0%, #1a2a4c 58%, #101930 100%);
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-}
-
-.lesson-feature-coptic {
-  color: #ffe29a;
-  font-size: 1.55rem;
-  letter-spacing: 0.04em;
-}
-
 .lesson-feature-art img {
   display: block;
   width: 100%;
@@ -137,19 +122,11 @@
   .lesson-feature-art {
     display: block;
   }
-
-  .lesson-feature-art--censer {
-    display: flex;
-  }
 }
 
 [data-theme='evening'] .lesson-feature-art {
   background: #16110d;
   border-right-color: var(--line);
-}
-
-[data-theme='evening'] .lesson-feature-art--censer {
-  background: radial-gradient(ellipse at 50% 36%, #273c6b 0%, #15213e 58%, #0d1428 100%);
 }
 
 [data-theme='evening'] .lesson-feature-pills li {
