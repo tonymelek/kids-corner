@@ -123,8 +123,11 @@
 
 .watch-single-meta {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   margin-top: 20px;
+  text-align: center;
 }
 
 
@@ -212,5 +215,17 @@
 }
 
 .watch-single-meta .watch-parent-note {
-  margin-top: 14px;
+  margin: 0;
+  max-width: 46rem;
+}
+
+.watch-single-meta .btn-youtube {
+  white-space: nowrap;
+}
+
+@media (min-width: 861px) {
+  .watch-single-meta .watch-parent-note {
+    white-space: nowrap;
+    max-width: none;
+  }
 }
