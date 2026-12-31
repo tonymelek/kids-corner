@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro'
 import PageHero from '../components/PageHero.astro'
+import SocialMedia from '../components/SocialMedia.astro'
 import { contactFormUrl } from '../lib/contact'
 import '../styles/content-pages.css'
 
@@ -88,6 +89,8 @@ const roleOptions = [
             <button type="submit" class="btn btn-blue">Send Message</button>
           </form>
         </div>
+
+        <SocialMedia class="contact-social" heading="h2" />
       </section>
     </div>
   </div>
